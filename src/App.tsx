@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { CreationPiece } from './data/studioData';
 import { Navbar, type PageRoute } from './components/Navbar';
+import { CampaignVideo, type CampaignFrame } from './components/CampaignVideo';
 import { LookbookGrid } from './components/LookbookGrid';
 import { PieceModal } from './components/PieceModal';
 import { AtelierView } from './components/AtelierView';
@@ -10,6 +11,14 @@ import { ContactView } from './components/ContactView';
 import { Footer } from './components/Footer';
 
 const VALID_PAGES: PageRoute[] = ['accueil', 'collections', 'atelier', 'presse', 'contact'];
+
+const HERO_CAMPAIGN_FRAMES: CampaignFrame[] = [
+  { src: '/images/og-portrait-dome.jpg', caption: 'Acte I · Coupole', position: 'center 32%', motion: 'zoom-in' },
+  { src: '/images/og-veiled-01-studio.jpg', caption: 'Veiled Monolith · Studio', position: 'center 22%', motion: 'pan-up' },
+  { src: '/images/og-patchwork-01-studio.jpg', caption: 'Patchwork Armor · Studio', position: 'center 25%', motion: 'zoom-out' },
+  { src: '/images/og-lace-01-studio.jpg', caption: 'Spectral Lace · Studio', position: 'center 28%', motion: 'zoom-in' },
+  { src: '/images/og-night-01.jpg', caption: 'Nocturne · En situation', position: 'center 38%', motion: 'pan-down' },
+];
 
 function getPageFromHash(): PageRoute {
   const hash = window.location.hash.replace('#', '') as PageRoute;
@@ -39,49 +48,30 @@ export function App() {
       <Navbar currentPage={page} onNavigate={(p) => navigate(p)} />
 
       <main style={{ flex: 1 }}>
-        {/* 1. ACCUEIL — Vitrine plein écran (Iris van Herpen), zéro empilement */}
+        {/* 1. ACCUEIL — Full-screen Jacquemus-style Campaign Video Showcase */}
         {page === 'accueil' && (
-          <section
-            style={{
-              position: 'relative',
-              height: '100vh',
-              minHeight: 620,
-              width: '100%',
-              overflow: 'hidden',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'flex-end',
-              alignItems: 'center',
-              textAlign: 'center',
-              paddingBottom: 'clamp(64px, 10vh, 118px)',
-            }}
-          >
-            <img
-              src="/images/og-portrait-dome.jpg"
-              alt="Studio'OG — Acte I"
-              className="hero-bg-img"
-              style={{ position: 'absolute', inset: 0 }}
-            />
-
+          <CampaignVideo frames={HERO_CAMPAIGN_FRAMES} intervalMs={3400} height="100svh">
             <div
               style={{
                 position: 'absolute',
                 inset: 0,
-                background:
-                  'linear-gradient(180deg, rgba(5,5,5,0.42) 0%, rgba(5,5,5,0.12) 42%, rgba(5,5,5,0.78) 82%, #050505 100%)',
-                pointerEvents: 'none',
+                zIndex: 2,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'flex-end',
+                alignItems: 'center',
+                textAlign: 'center',
+                padding: '0 24px clamp(68px, 11vh, 116px)',
               }}
-            />
-
-            <div style={{ position: 'relative', zIndex: 2, padding: '0 24px', maxWidth: 680 }}>
+            >
               <div
                 style={{
-                  fontSize: 10.5,
+                  fontSize: 10,
                   fontWeight: 300,
                   letterSpacing: '0.38em',
                   color: 'var(--gold)',
                   textTransform: 'uppercase',
-                  marginBottom: 18,
+                  marginBottom: 16,
                 }}
               >
                 Acte I · 2026
@@ -90,7 +80,7 @@ export function App() {
               <h1
                 style={{
                   fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(42px, 7.5vw, 96px)',
+                  fontSize: 'clamp(36px, 7.5vw, 94px)',
                   fontWeight: 400,
                   letterSpacing: '0.26em',
                   textTransform: 'uppercase',
@@ -103,34 +93,35 @@ export function App() {
 
               <p
                 style={{
-                  fontSize: 13.5,
+                  fontSize: 'clamp(12px, 1.5vw, 13.5px)',
                   fontWeight: 300,
                   letterSpacing: '0.08em',
                   color: 'var(--ink-soft)',
-                  marginTop: 22,
+                  marginTop: 20,
                   lineHeight: 1.7,
+                  maxWidth: 520,
                 }}
               >
                 Mode futuriste, patronage architectural et matières brutes.
               </p>
 
-              <div style={{ marginTop: 34 }}>
+              <div style={{ marginTop: 32 }}>
                 <button type="button" onClick={() => navigate('collections')} className="whisper-btn">
                   <span>Découvrir la collection Acte I</span>
                   <ArrowRight size={13} strokeWidth={1.4} />
                 </button>
               </div>
             </div>
-          </section>
+          </CampaignVideo>
         )}
 
-        {/* 2. COLLECTIONS — Grille Jacquemus + Archive */}
+        {/* 2. COLLECTIONS — Double vue Studio / En situation + Archive */}
         {page === 'collections' && <LookbookGrid onSelectPiece={setSelectedPiece} />}
 
         {/* 3. L'ATELIER / À PROPOS — Démarche, coulisses & patronage */}
         {page === 'atelier' && <AtelierView onInquire={(subject) => navigate('contact', subject)} />}
 
-        {/* 4. PRESSE & PROJETS — Projets & Dossier de presse PDF */}
+        {/* 4. PRESSE & PROJETS — Film campagne, Projets & Dossier de presse PDF */}
         {page === 'presse' && (
           <PressProjectsView onContactPress={() => navigate('contact', 'Demande presse / Prêt éditorial')} />
         )}

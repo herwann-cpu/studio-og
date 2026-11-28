@@ -6,32 +6,21 @@ interface LookbookGridProps {
 }
 
 type SeasonTab = 'acte-1' | 'archive';
+type PhotoMode = 'studio' | 'situation';
 
 export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
   const [season, setSeason] = useState<SeasonTab>('acte-1');
+  const [photoMode, setPhotoMode] = useState<PhotoMode>('studio');
   const [cols, setCols] = useState<2 | 3 | 4>(4);
+  const [mobileCols, setMobileCols] = useState<1 | 2>(2);
 
-  const items =
-    season === 'acte-1'
-      ? CREATIONS.slice(0, 6)
-      : CREATIONS.slice(6);
+  const items = season === 'acte-1' ? CREATIONS.slice(0, 6) : CREATIONS.slice(6);
 
   return (
-    <section style={{ paddingTop: 112, paddingBottom: 80, minHeight: '88vh' }}>
+    <section style={{ paddingTop: 'clamp(92px, 12vh, 118px)', paddingBottom: 80, minHeight: '88vh' }}>
       {/* Collection Title & Note d'Intention */}
-      <div
-        style={{
-          padding: '0 clamp(20px, 4vw, 56px) 44px',
-          maxWidth: 820,
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            gap: 28,
-            marginBottom: 28,
-          }}
-        >
+      <div style={{ padding: '0 clamp(16px, 4vw, 56px) 38px', maxWidth: 820 }}>
+        <div style={{ display: 'flex', gap: 26, marginBottom: 24, flexWrap: 'wrap' }}>
           <button
             type="button"
             onClick={() => setSeason('acte-1')}
@@ -71,50 +60,78 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
         <h1
           style={{
             fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(28px, 4vw, 48px)',
+            fontSize: 'clamp(26px, 4vw, 48px)',
             fontWeight: 400,
             letterSpacing: '0.1em',
             textTransform: 'uppercase',
             lineHeight: 1.08,
-            marginBottom: 16,
+            marginBottom: 14,
           }}
         >
           {season === 'acte-1' ? 'Acte I — Silhouettes' : 'Archive & Études'}
         </h1>
 
-        <p
-          style={{
-            fontSize: 13.5,
-            fontWeight: 300,
-            lineHeight: 1.85,
-            color: 'var(--ink-soft)',
-          }}
-        >
+        <p style={{ fontSize: 13.5, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink-soft)' }}>
           {season === 'acte-1'
-            ? 'Six silhouettes construites autour du contraste entre matières sombres absorbantes, découpes anatomiques à bords francs et volumes étirés. Cliquez sur un look pour accéder aux détails techniques et au patronage.'
-            : 'Recherches de volumes, déclinaisons unisexes et captations visuelles réalisées en amont d’Acte I.'}
+            ? 'Chaque look est présenté en double lecture : détourage studio sombre et porté en situation. Survolez une silhouette ou basculez la vue ci-dessous.'
+            : 'Recherches de volumes, déclinaisons unisexes et études d’envergure réalisées en amont d’Acte I.'}
         </p>
       </div>
 
-      {/* Jacquemus-style Grid Controls Hairline Bar */}
+      {/* Jacquemus-style Bar: Studio / En Situation Switch + Grid Density (Desktop & Mobile) */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          padding: '14px clamp(20px, 4vw, 56px)',
+          flexWrap: 'wrap',
+          gap: 14,
+          padding: '13px clamp(16px, 4vw, 56px)',
           borderTop: '1px solid var(--hairline)',
           borderBottom: '1px solid var(--hairline)',
           marginBottom: 4,
         }}
       >
-        <span style={{ fontSize: 10, letterSpacing: '0.22em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
-          {items.length} Looks
-        </span>
+        {/* Studio vs En Situation Toggle */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+          <button
+            type="button"
+            onClick={() => setPhotoMode('studio')}
+            style={{
+              background: 'none',
+              border: 'none',
+              fontSize: 10.5,
+              letterSpacing: '0.22em',
+              textTransform: 'uppercase',
+              color: photoMode === 'studio' ? 'var(--gold)' : 'var(--ink-muted)',
+              borderBottom: photoMode === 'studio' ? '1px solid var(--gold)' : '1px solid transparent',
+              paddingBottom: 3,
+            }}
+          >
+            Studio
+          </button>
+          <button
+            type="button"
+            onClick={() => setPhotoMode('situation')}
+            style={{
+              background: 'none',
+              border: 'none',
+              fontSize: 10.5,
+              letterSpacing: '0.22em',
+              textTransform: 'uppercase',
+              color: photoMode === 'situation' ? 'var(--gold)' : 'var(--ink-muted)',
+              borderBottom: photoMode === 'situation' ? '1px solid var(--gold)' : '1px solid transparent',
+              paddingBottom: 3,
+            }}
+          >
+            En situation
+          </button>
+        </div>
 
+        {/* Desktop Column Density */}
         <div className="hide-sm" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           <span style={{ fontSize: 10, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
-            Grille
+            {items.length} Looks · Grille
           </span>
           {([2, 3, 4] as const).map((n) => (
             <button
@@ -134,58 +151,83 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
             </button>
           ))}
         </div>
+
+        {/* Mobile Column Density (1 or 2 columns like Jacquemus mobile) */}
+        <div className="show-sm-flex" style={{ display: 'none', alignItems: 'center', gap: 12 }}>
+          {([1, 2] as const).map((n) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => setMobileCols(n)}
+              style={{
+                background: 'none',
+                border: 'none',
+                fontSize: 11,
+                fontWeight: mobileCols === n ? 500 : 300,
+                color: mobileCols === n ? 'var(--gold)' : 'var(--ink-muted)',
+                padding: '2px 4px',
+              }}
+            >
+              {n} col
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Edge-to-Edge Jacquemus Editorial Lookbook Grid */}
-      <div className={`jacq-grid cols-${season === 'archive' ? 2 : cols}`}>
-        {items.map((piece) => (
-          <article key={piece.id} className="jacq-card" onClick={() => onSelectPiece(piece)}>
-            <div className="jacq-media">
-              <img
-                src={piece.image}
-                alt={piece.title}
-                loading="lazy"
-                className="jacq-img jacq-img-primary"
-                style={{ objectPosition: piece.objectPosition || 'center 25%' }}
-              />
-              {piece.hoverImage && (
-                <img
-                  src={piece.hoverImage}
-                  alt={`${piece.title} — vue alternative`}
-                  loading="lazy"
-                  className="jacq-img jacq-img-alt"
-                  style={{ objectPosition: piece.objectPosition || 'center 25%' }}
-                />
-              )}
-              <div className="jacq-vignette" />
-            </div>
+      {/* Edge-to-Edge Jacquemus Editorial Grid */}
+      <div className={`jacq-grid cols-${season === 'archive' ? 2 : cols} mobile-cols-${mobileCols}`}>
+        {items.map((piece) => {
+          const primarySrc = photoMode === 'studio' ? piece.studioImage : piece.situationImage;
+          const hoverSrc = photoMode === 'studio' ? piece.situationImage : piece.studioImage;
+          const isStudioPrimary = photoMode === 'studio';
 
-            <div className="jacq-meta">
-              <span
-                style={{
-                  fontSize: 11.5,
-                  fontWeight: 300,
-                  letterSpacing: '0.16em',
-                  textTransform: 'uppercase',
-                  color: 'var(--ink)',
-                }}
-              >
-                {piece.title}
-              </span>
-              <span
-                style={{
-                  fontSize: 10,
-                  fontWeight: 300,
-                  letterSpacing: '0.18em',
-                  textTransform: 'uppercase',
-                  color: 'var(--ink-muted)',
-                }}
-              >
-                {piece.code}
-              </span>
-            </div>
-          </article>
-        ))}
+          return (
+            <article key={piece.id} className="jacq-card" onClick={() => onSelectPiece(piece)}>
+              <div className="jacq-media">
+                <img
+                  src={primarySrc}
+                  alt={`${piece.title} — ${isStudioPrimary ? 'Studio' : 'En situation'}`}
+                  loading="lazy"
+                  className={`jacq-img jacq-img-primary ${isStudioPrimary ? 'is-studio' : ''}`}
+                  style={{ objectPosition: piece.objectPosition || 'center 24%' }}
+                />
+                <img
+                  src={hoverSrc}
+                  alt={`${piece.title} — ${isStudioPrimary ? 'En situation' : 'Studio'}`}
+                  loading="lazy"
+                  className={`jacq-img jacq-img-alt ${!isStudioPrimary ? 'is-studio' : ''}`}
+                  style={{ objectPosition: piece.objectPosition || 'center 24%' }}
+                />
+                {!isStudioPrimary && <div className="jacq-vignette" />}
+              </div>
+
+              <div className="jacq-meta">
+                <span
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 300,
+                    letterSpacing: '0.15em',
+                    textTransform: 'uppercase',
+                    color: 'var(--ink)',
+                  }}
+                >
+                  {piece.title}
+                </span>
+                <span
+                  style={{
+                    fontSize: 9.5,
+                    fontWeight: 300,
+                    letterSpacing: '0.18em',
+                    textTransform: 'uppercase',
+                    color: 'var(--ink-muted)',
+                  }}
+                >
+                  {piece.code}
+                </span>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );

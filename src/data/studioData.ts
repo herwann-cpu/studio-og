@@ -6,9 +6,9 @@ export interface CreationPiece {
   category: 'outerwear' | 'silhouettes' | 'deconstruit';
   categoryLabel: string;
   year: string;
-  image: string;
-  hoverImage?: string;
-  gallery: string[];
+  studioImage: string;
+  situationImage: string;
+  gallery: Array<{ src: string; label: string }>;
   objectPosition?: string;
   materials: Array<{ name: string; finish: string }>;
   patternSpec: {
@@ -55,10 +55,15 @@ export const CREATIONS: CreationPiece[] = [
     category: 'outerwear',
     categoryLabel: 'Outerwear',
     year: '2026',
-    image: '/images/og-patchwork-01.jpg',
-    hoverImage: '/images/og-patchwork-02.jpg',
-    gallery: ['/images/og-patchwork-01.jpg', '/images/og-patchwork-02.jpg'],
-    objectPosition: 'center 25%',
+    studioImage: '/images/og-patchwork-01-studio.jpg',
+    situationImage: '/images/og-patchwork-01.jpg',
+    gallery: [
+      { src: '/images/og-patchwork-01-studio.jpg', label: 'Studio' },
+      { src: '/images/og-patchwork-01.jpg', label: 'En situation' },
+      { src: '/images/og-patchwork-02-studio.jpg', label: 'Studio · Unisexe' },
+      { src: '/images/og-patchwork-02.jpg', label: 'En situation · Unisexe' },
+    ],
+    objectPosition: 'center 24%',
     materials: [
       { name: 'Panneaux cuir & simili craquelé', finish: 'Découpe anatomique asymétrique' },
       { name: 'Feutre de laine brut', finish: 'Doublure apparente bords francs' },
@@ -80,9 +85,15 @@ export const CREATIONS: CreationPiece[] = [
     category: 'silhouettes',
     categoryLabel: 'Silhouette',
     year: '2026',
-    image: '/images/og-veiled-01.jpg',
-    hoverImage: '/images/og-veiled-02.jpg',
-    gallery: ['/images/og-veiled-01.jpg', '/images/og-veiled-02.jpg', '/images/og-veiled-03.jpg'],
+    studioImage: '/images/og-veiled-01-studio.jpg',
+    situationImage: '/images/og-veiled-01.jpg',
+    gallery: [
+      { src: '/images/og-veiled-01-studio.jpg', label: 'Studio' },
+      { src: '/images/og-veiled-01.jpg', label: 'En situation' },
+      { src: '/images/og-veiled-02-studio.jpg', label: 'Studio · Envergure' },
+      { src: '/images/og-veiled-02.jpg', label: 'En situation · Envergure' },
+      { src: '/images/og-veiled-03.jpg', label: 'En situation · Profil' },
+    ],
     objectPosition: 'center 22%',
     materials: [
       { name: 'Maille lourde noire déchirée', finish: 'Effilochage main & ourlets bruts' },
@@ -105,10 +116,15 @@ export const CREATIONS: CreationPiece[] = [
     category: 'silhouettes',
     categoryLabel: 'Silhouette',
     year: '2026',
-    image: '/images/og-lace-01.jpg',
-    hoverImage: '/images/og-lace-02.jpg',
-    gallery: ['/images/og-lace-01.jpg', '/images/og-lace-02.jpg'],
-    objectPosition: 'center 24%',
+    studioImage: '/images/og-lace-01-studio.jpg',
+    situationImage: '/images/og-lace-01.jpg',
+    gallery: [
+      { src: '/images/og-lace-01-studio.jpg', label: 'Studio' },
+      { src: '/images/og-lace-01.jpg', label: 'En situation' },
+      { src: '/images/og-lace-02-studio.jpg', label: 'Studio · Profil' },
+      { src: '/images/og-lace-02.jpg', label: 'En situation · Profil' },
+    ],
+    objectPosition: 'center 26%',
     materials: [
       { name: 'Dentelle guipure blanche', finish: 'Découpes irrégulières & franges brutes' },
       { name: 'Capuche sculptée intégrée', finish: 'Construction 3 panneaux' },
@@ -130,10 +146,13 @@ export const CREATIONS: CreationPiece[] = [
     category: 'deconstruit',
     categoryLabel: 'Déconstruit',
     year: '2026',
-    image: '/images/og-mesh-01.jpg',
-    hoverImage: '/images/og-night-01.jpg',
-    gallery: ['/images/og-mesh-01.jpg', '/images/og-night-01.jpg'],
-    objectPosition: 'center 22%',
+    studioImage: '/images/og-mesh-01-studio.jpg',
+    situationImage: '/images/og-mesh-01.jpg',
+    gallery: [
+      { src: '/images/og-mesh-01-studio.jpg', label: 'Studio' },
+      { src: '/images/og-mesh-01.jpg', label: 'En situation' },
+    ],
+    objectPosition: 'center 24%',
     materials: [
       { name: 'Jersey maille fine ajourée', finish: 'Semi-transparence & tombé fluide' },
       { name: 'Écharpe intégrée drapée', finish: 'Enroulement asymétrique' },
@@ -155,9 +174,12 @@ export const CREATIONS: CreationPiece[] = [
     category: 'deconstruit',
     categoryLabel: 'Déconstruit',
     year: '2026',
-    image: '/images/og-shirt-01.jpg',
-    hoverImage: '/images/og-monolith-01.jpg',
-    gallery: ['/images/og-shirt-01.jpg'],
+    studioImage: '/images/og-shirt-01-studio.jpg',
+    situationImage: '/images/og-shirt-01.jpg',
+    gallery: [
+      { src: '/images/og-shirt-01-studio.jpg', label: 'Studio' },
+      { src: '/images/og-shirt-01.jpg', label: 'En situation' },
+    ],
     objectPosition: 'center 28%',
     materials: [
       { name: 'Popeline de coton crisp', finish: 'Coupe asymétrique déconstruite' },
@@ -180,9 +202,13 @@ export const CREATIONS: CreationPiece[] = [
     category: 'silhouettes',
     categoryLabel: 'Silhouette',
     year: '2026',
-    image: '/images/og-monolith-01.jpg',
-    hoverImage: '/images/og-veiled-03.jpg',
-    gallery: ['/images/og-monolith-01.jpg', '/images/og-veiled-03.jpg'],
+    studioImage: '/images/og-monolith-01-studio.jpg',
+    situationImage: '/images/og-monolith-01.jpg',
+    gallery: [
+      { src: '/images/og-monolith-01-studio.jpg', label: 'Studio' },
+      { src: '/images/og-monolith-01.jpg', label: 'En situation' },
+      { src: '/images/og-veiled-03-studio.jpg', label: 'Studio · Profil' },
+    ],
     objectPosition: 'center 20%',
     materials: [
       { name: 'Maille fluide noire', finish: 'Manches allongées +18 cm' },
@@ -204,9 +230,12 @@ export const CREATIONS: CreationPiece[] = [
     category: 'outerwear',
     categoryLabel: 'Outerwear',
     year: '2026',
-    image: '/images/og-patchwork-02.jpg',
-    hoverImage: '/images/og-patchwork-01.jpg',
-    gallery: ['/images/og-patchwork-02.jpg', '/images/og-patchwork-01.jpg'],
+    studioImage: '/images/og-patchwork-02-studio.jpg',
+    situationImage: '/images/og-patchwork-02.jpg',
+    gallery: [
+      { src: '/images/og-patchwork-02-studio.jpg', label: 'Studio' },
+      { src: '/images/og-patchwork-02.jpg', label: 'En situation' },
+    ],
     objectPosition: 'center 22%',
     materials: [
       { name: 'Cuirs & textiles techniques', finish: 'Assemblage géométrique' },
@@ -221,27 +250,32 @@ export const CREATIONS: CreationPiece[] = [
     note: 'Pensée sans genre, la veste adapte sa carrure rigide à chaque morphologie tout en conservant sa lecture architecturale.',
   },
   {
-    id: 'nocturne-01',
+    id: 'veiled-study',
     code: 'OG — 08',
-    title: 'Nocturne Motion',
-    subtitle: 'Captation nocturne en vitesse lente · Archive visuelle Studio’OG',
+    title: 'Veiled Study II',
+    subtitle: 'Étude d’envergure — manches cloche & silhouette intégrale',
     category: 'silhouettes',
-    categoryLabel: 'Archive Média',
+    categoryLabel: 'Archive',
     year: '2026',
-    image: '/images/og-night-01.jpg',
-    hoverImage: '/images/og-portrait-dome.jpg',
-    gallery: ['/images/og-night-01.jpg', '/images/og-portrait-dome.jpg'],
-    objectPosition: 'center 35%',
+    studioImage: '/images/og-veiled-02-studio.jpg',
+    situationImage: '/images/og-veiled-02.jpg',
+    gallery: [
+      { src: '/images/og-veiled-02-studio.jpg', label: 'Studio' },
+      { src: '/images/og-veiled-02.jpg', label: 'En situation' },
+      { src: '/images/og-night-01.jpg', label: 'Nocturne' },
+    ],
+    objectPosition: 'center 22%',
     materials: [
-      { name: 'Silhouette nuit', finish: 'Captation 24 FPS flou cinétique' },
+      { name: 'Maille lourde noire', finish: 'Coupe cloche allongée' },
+      { name: 'Voile noir', finish: 'Cagoule intégrale' },
     ],
     patternSpec: {
-      blocks: 6,
-      seamAllowance: 'Archive visuelle',
-      drapeAngle: 'Mouvement continu',
-      atelierHours: 'Série Média',
+      blocks: 11,
+      seamAllowance: 'Bords bruts',
+      drapeAngle: 'Biais 45°',
+      atelierHours: '28 h',
     },
-    note: 'Le vêtement n’existe pleinement qu’en mouvement, dans la traversée de la nuit urbaine.',
+    note: 'Recherche de silhouette en extension, confrontée entre studio noir et lumière urbaine brute.',
   },
 ];
 
