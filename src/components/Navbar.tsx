@@ -48,7 +48,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             textTransform: 'uppercase',
           }}
         >
-          STUDIO<span style={{ color: 'var(--gold)' }}>’OG</span>
+          STUDIO<span style={{ color: 'var(--gold)', fontWeight: 700 }}>’OG</span>
         </button>
 
         <nav
@@ -66,7 +66,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               type="button"
               onClick={() => go(r.id)}
               className={`ivh-nav-link ${currentPage === r.id ? 'active' : ''}`}
-              style={currentPage === r.id ? { color: 'var(--gold)' } : undefined}
+              style={currentPage === r.id ? { color: 'var(--gold)', fontWeight: 600 } : undefined}
             >
               {r.label}
             </button>
