@@ -26,7 +26,7 @@ export function MediaArchive({ onTelemetryChange }: MediaArchiveProps) {
     return () => window.clearInterval(id);
   }, [reelPlaying]);
 
-  const reelSlides = ['/images/look-06.jpg', '/images/look-01.jpg', '/images/look-03.jpg', '/images/look-05.jpg'];
+  const reelSlides = ['/images/og-portrait-dome.jpg', '/images/og-patchwork-01.jpg', '/images/og-veiled-01.jpg', '/images/og-night-01.jpg'];
   const currentSlide = reelSlides[Math.floor((frame / 60) % reelSlides.length)];
 
   return (
@@ -190,7 +190,9 @@ export function MediaArchive({ onTelemetryChange }: MediaArchiveProps) {
               }}
             >
               <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', background: '#020203' }}>
-                <img src={item.image} alt={item.title} className="dark-editorial-img" style={{ objectPosition: 'center 20%' }} />
+                <img src={item.image} alt={item.title} className="dark-editorial-img" style={{ objectPosition: item.objectPosition || 'center 25%' }} />
+                <div className="darkroom-vignette" />
+                <div className="darkroom-tint" />
                 <div
                   style={{
                     position: 'absolute',

@@ -335,8 +335,13 @@ export function RunwayStage({ theme, onOpenBooking, onGoToPatterns, onTelemetryC
                   alt={piece.title}
                   draggable={false}
                   className="dark-editorial-img"
-                  style={xrayMode ? { filter: 'grayscale(100%) brightness(0.32) contrast(1.4)' } : undefined}
+                  style={{
+                    objectPosition: piece.objectPosition || 'center 25%',
+                    ...(xrayMode ? { filter: 'grayscale(100%) brightness(0.32) contrast(1.4)' } : {}),
+                  }}
                 />
+                <div className="darkroom-vignette" />
+                <div className="darkroom-tint" />
 
                 {/* Pattern X-Ray SVG Overlay */}
                 {xrayMode && (

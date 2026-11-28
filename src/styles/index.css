@@ -366,7 +366,7 @@ body,
   border-width: 0 1px 1px 0;
 }
 
-/* Editorial Image Dark Treatment */
+/* Editorial Image Darkroom Recontextualization */
 .dark-editorial-img {
   width: 100%;
   height: 100%;
@@ -378,6 +378,24 @@ body,
 .dark-editorial-card:hover .dark-editorial-img {
   filter: var(--img-filter-hover);
   transform: scale(1.03);
+}
+
+/* Darkroom vignette & edge-burn to isolate garments from raw daylight backgrounds */
+.darkroom-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 72% at 50% 42%, transparent 30%, rgba(2, 2, 3, 0.72) 78%, rgba(2, 2, 3, 0.94) 100%),
+    linear-gradient(180deg, rgba(2, 2, 3, 0.38) 0%, transparent 22%, transparent 72%, rgba(2, 2, 3, 0.88) 100%);
+  mix-blend-mode: multiply;
+}
+
+.darkroom-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(155deg, rgba(176, 149, 73, 0.08) 0%, transparent 45%, rgba(2, 2, 3, 0.32) 100%);
 }
 
 /* Horizontal Runway Track */
