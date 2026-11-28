@@ -123,8 +123,18 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                 return (
                   <g
                     key={p.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Inspecter le bloc ${p.code} : ${p.name}`}
                     onMouseEnter={() => setHoveredPiece(p)}
+                    onFocus={() => setHoveredPiece(p)}
                     onClick={() => setHoveredPiece(p)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setHoveredPiece(p);
+                      }
+                    }}
                     style={{ cursor: 'pointer' }}
                   >
                     {showSeam && (

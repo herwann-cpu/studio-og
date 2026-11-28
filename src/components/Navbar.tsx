@@ -65,6 +65,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               key={r.id}
               type="button"
               onClick={() => go(r.id)}
+              aria-current={currentPage === r.id ? 'page' : undefined}
               className={`ivh-nav-link ${currentPage === r.id ? 'active' : ''}`}
               style={currentPage === r.id ? { color: 'var(--gold)', fontWeight: 600 } : undefined}
             >
@@ -76,7 +77,8 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          aria-label="Menu"
+          aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          aria-expanded={mobileOpen}
           className="mobile-menu-trigger"
           style={{
             background: 'none',

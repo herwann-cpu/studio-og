@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://studio-og.herwann.workers.dev/sitemap.xml

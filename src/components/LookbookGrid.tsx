@@ -182,7 +182,20 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
           const isStudioPrimary = photoMode === 'studio';
 
           return (
-            <article key={piece.id} className="jacq-card" onClick={() => onSelectPiece(piece)}>
+            <article
+              key={piece.id}
+              className="jacq-card"
+              role="button"
+              tabIndex={0}
+              aria-label={`Ouvrir la fiche du look ${piece.title}`}
+              onClick={() => onSelectPiece(piece)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectPiece(piece);
+                }
+              }}
+            >
               <div className="jacq-media">
                 <img
                   src={primarySrc}

@@ -142,7 +142,16 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
             {PRESS_ARTICLES.map((art) => (
               <article
                 key={art.id}
+                role="button"
+                tabIndex={0}
+                aria-label={`Lire l'article ${art.publication} : ${art.title}`}
                 onClick={() => setActiveArticle(art)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveArticle(art);
+                  }
+                }}
                 style={{
                   cursor: 'pointer',
                   borderTop: '1px solid var(--hairline)',

@@ -131,18 +131,19 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
                 <div style={{ fontSize: 9.5, letterSpacing: '0.24em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginBottom: 12 }}>
                   Motif
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }} role="group" aria-label="Motif de contact">
                   {MOTIFS.map((m) => (
                     <button
                       key={m}
                       type="button"
+                      aria-pressed={motif === m}
                       onClick={() => setMotif(m)}
                       style={{
                         background: motif === m ? 'var(--gold)' : 'transparent',
                         border: `1px solid ${motif === m ? 'var(--gold)' : 'var(--hairline)'}`,
                         color: motif === m ? '#f3f0e8' : 'var(--ink-soft)',
                         fontSize: 10.5,
-                        fontWeight: motif === m ? 500 : 300,
+                        fontWeight: motif === m ? 600 : 300,
                         letterSpacing: '0.14em',
                         textTransform: 'uppercase',
                         padding: '8px 14px',
@@ -157,6 +158,8 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
 
               <input
                 required
+                aria-label="Nom ou Maison"
+                autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Nom / Maison"
@@ -166,6 +169,8 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
               <input
                 required
                 type="email"
+                aria-label="Adresse e-mail"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Adresse e-mail"
@@ -175,6 +180,7 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
               <textarea
                 required
                 rows={5}
+                aria-label="Votre message"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Votre message..."

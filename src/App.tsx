@@ -46,9 +46,12 @@ export function App() {
 
   return (
     <div style={{ background: 'var(--bg)', color: 'var(--ink)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <a href="#main-content" className="skip-link">
+        Aller au contenu principal
+      </a>
       <Navbar currentPage={page} onNavigate={(p) => navigate(p)} />
 
-      <main style={{ flex: 1 }}>
+      <main id="main-content" style={{ flex: 1 }}>
         {/* 1. ACCUEIL — Full-screen Jacquemus-style Campaign Video Showcase */}
         {page === 'accueil' && (
           <CampaignVideo frames={HERO_CAMPAIGN_FRAMES} intervalMs={3400} height="100svh">
