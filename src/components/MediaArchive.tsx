@@ -15,7 +15,7 @@ export function MediaArchive({ onTelemetryChange }: MediaArchiveProps) {
   const items = filter === 'all' ? MEDIA_ARCHIVE : MEDIA_ARCHIVE.filter((m) => m.type === filter);
 
   useEffect(() => {
-    onTelemetryChange(`ARCHIVE VISUELS & MÉDIA · ${items.length} PLANCHES · 24 FPS`);
+    onTelemetryChange(`MEDIA // ${items.length} FICHIERS // 24 FPS`);
   }, [items.length, onTelemetryChange]);
 
   useEffect(() => {
@@ -33,38 +33,37 @@ export function MediaArchive({ onTelemetryChange }: MediaArchiveProps) {
     <section
       style={{
         minHeight: '100vh',
-        padding: '106px clamp(16px, 4vw, 48px) 96px',
+        padding: '102px clamp(16px, 4vw, 44px) 92px',
         position: 'relative',
         zIndex: 5,
       }}
     >
       <div style={{ maxWidth: 1320, margin: '0 auto' }}>
-        {/* Header & Filter Bar */}
         <div
           style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
             flexWrap: 'wrap',
-            gap: 18,
-            marginBottom: 28,
+            gap: 16,
+            marginBottom: 24,
           }}
         >
           <div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.26em', color: 'var(--gold-primary)', marginBottom: 8 }}>
-              03 · VISUELS, DIRECTION ARTISTIQUE &amp; MÉDIA
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.24em', color: 'var(--gold-primary)', marginBottom: 8 }}>
+              03 // VISUELS, FILMS &amp; ARCHIVE MÉDIA
             </div>
-            <h1 style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(36px, 5vw, 62px)', fontWeight: 300, lineHeight: 1 }}>
-              Planche <span className="text-gold-foil" style={{ fontStyle: 'italic' }}>Contact</span> &amp; Films
+            <h1 className="studio-title" style={{ fontSize: 'clamp(30px, 4.4vw, 54px)', lineHeight: 0.98 }}>
+              CONTACT <span className="text-gold-accent">SHEET</span>
             </h1>
           </div>
 
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
             {(
               [
-                { id: 'all', label: 'TOUT' },
+                { id: 'all', label: 'ALL' },
                 { id: 'editorial', label: 'ÉDITORIAL' },
-                { id: 'film', label: 'MÉDIA / FILM' },
+                { id: 'film', label: 'FILM / MÉDIA' },
                 { id: 'matiere', label: 'MATIÈRE' },
               ] as const
             ).map((f) => (
@@ -74,12 +73,13 @@ export function MediaArchive({ onTelemetryChange }: MediaArchiveProps) {
                 onClick={() => setFilter(f.id)}
                 className="hud-pill"
                 style={{
-                  padding: '8px 14px',
+                  padding: '8px 13px',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: 10,
-                  letterSpacing: '0.16em',
-                  color: filter === f.id ? '#050505' : 'var(--gold-bright)',
-                  background: filter === f.id ? 'var(--gold-primary)' : 'rgba(10,10,12,0.85)',
+                  fontSize: 9.5,
+                  letterSpacing: '0.14em',
+                  fontWeight: filter === f.id ? 600 : 400,
+                  color: filter === f.id ? '#020203' : 'var(--text-ivory)',
+                  background: filter === f.id ? 'var(--gold-primary)' : 'var(--bg-surface)',
                 }}
               >
                 {f.label}
@@ -88,149 +88,120 @@ export function MediaArchive({ onTelemetryChange }: MediaArchiveProps) {
           </div>
         </div>
 
-        {/* Anamorphic Visual Reel Showcase */}
+        {/* Anamorphic Visual Reel */}
         <div
           className="corner-marks"
           style={{
             position: 'relative',
-            border: '1px solid var(--gold-hairline-strong)',
-            background: '#050506',
-            marginBottom: 30,
+            border: 'var(--card-border-width) solid var(--border-dark)',
+            background: '#020203',
+            marginBottom: 26,
             overflow: 'hidden',
           }}
         >
-          <div
-            style={{
-              position: 'relative',
-              height: 'clamp(240px, 38vh, 390px)',
-              overflow: 'hidden',
-            }}
-          >
+          <div style={{ position: 'relative', height: 'clamp(220px, 36vh, 370px)', overflow: 'hidden' }}>
             <img
               src={currentSlide}
-              alt="Studio'OG Fashion Film Reel"
+              alt="Studio'OG Visual Reel"
+              className="dark-editorial-img"
               style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
                 objectPosition: 'center 25%',
-                filter: 'contrast(1.12) brightness(0.76)',
                 transform: reelPlaying ? 'scale(1.04)' : 'scale(1)',
-                transition: 'transform 2.4s ease, opacity 0.6s ease',
+                transition: 'transform 2.4s ease',
               }}
             />
-            {/* Anamorphic golden vignette & light leak */}
             <div
               style={{
                 position: 'absolute',
                 inset: 0,
-                background:
-                  'linear-gradient(90deg, rgba(5,5,6,0.82) 0%, transparent 35%, transparent 65%, rgba(212,175,55,0.16) 100%)',
+                background: 'linear-gradient(90deg, rgba(2,2,3,0.88) 0%, rgba(2,2,3,0.25) 55%, rgba(2,2,3,0.75) 100%)',
                 pointerEvents: 'none',
               }}
             />
 
-            {/* Top Cinema Telemetry */}
             <div
               style={{
                 position: 'absolute',
-                top: 16,
-                left: 20,
-                right: 20,
+                top: 14,
+                left: 18,
+                right: 18,
                 display: 'flex',
                 justifyContent: 'space-between',
                 fontFamily: 'var(--font-mono)',
-                fontSize: 10,
-                letterSpacing: '0.18em',
+                fontSize: 9.5,
+                letterSpacing: '0.16em',
                 color: 'var(--gold-bright)',
               }}
             >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
                 <Film size={12} />
-                REEL SCÉNOGRAPHIE · ACTE I — ANAMORPHIQUE 2.39:1
+                REEL 01 // ANAMORPHIC 2.39:1
               </span>
               <span>TC 00:00:{String(Math.floor(frame / 10)).padStart(2, '0')}:{String(frame % 24).padStart(2, '0')}</span>
             </div>
 
-            {/* Center/Bottom Title & Play Toggle */}
             <div
               style={{
                 position: 'absolute',
-                bottom: 20,
-                left: 20,
-                right: 20,
+                bottom: 18,
+                left: 18,
+                right: 18,
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'flex-end',
                 flexWrap: 'wrap',
-                gap: 14,
+                gap: 12,
               }}
             >
               <div>
-                <div style={{ fontFamily: 'var(--font-serif)', fontSize: 'clamp(26px, 3.6vw, 44px)', fontWeight: 400, lineHeight: 1.05 }}>
-                  Mouvement d’Obsidienne &amp; d’Or
+                <div className="studio-title" style={{ fontSize: 'clamp(22px, 3.4vw, 38px)', lineHeight: 1 }}>
+                  OBSIDIENNE // MOUVEMENT
                 </div>
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--text-muted)', marginTop: 4 }}>
-                  DIRECTION VISUELLE · CAPTATIONS DÉFILÉ &amp; TEXTURES EN MOUVEMENT
+                <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)', marginTop: 5 }}>
+                  DIRECTION VISUELLE · CAPTATIONS BRUTES &amp; TEXTURES
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => setReelPlaying((p) => !p)}
-                data-cursor={reelPlaying ? 'PAUSE' : 'LIRE'}
+                data-cursor={reelPlaying ? 'PAUSE' : 'PLAY'}
                 className="gold-outline-btn"
               >
                 {reelPlaying ? <Pause size={13} /> : <Play size={13} />}
-                <span>{reelPlaying ? 'PAUSE REEL' : 'LIRE LE REEL'}</span>
+                <span>{reelPlaying ? 'PAUSE' : 'PLAY REEL'}</span>
               </button>
             </div>
           </div>
         </div>
 
         {/* Contact Sheet Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))',
-            gap: 20,
-          }}
-        >
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 18 }}>
           {items.map((item) => (
             <article
               key={item.id}
               onClick={() => setLightboxItem(item)}
-              data-cursor="VOIR"
-              className="corner-marks"
+              data-cursor="ZOOM"
+              className="dark-editorial-card corner-marks"
               style={{
-                border: '1px solid var(--gold-hairline)',
-                background: '#08080a',
+                border: 'var(--card-border-width) solid var(--border-dark)',
+                background: 'var(--bg-surface)',
                 overflow: 'hidden',
-                transition: 'border-color 0.3s ease',
               }}
             >
-              <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', background: '#050506' }}>
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    objectPosition: 'center 20%',
-                  }}
-                />
+              <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', background: '#020203' }}>
+                <img src={item.image} alt={item.title} className="dark-editorial-img" style={{ objectPosition: 'center 20%' }} />
                 <div
                   style={{
                     position: 'absolute',
-                    top: 10,
-                    left: 10,
+                    top: 9,
+                    left: 9,
                     padding: '4px 8px',
-                    background: 'rgba(5,5,6,0.82)',
+                    background: 'rgba(2,2,3,0.88)',
                     border: '1px solid var(--gold-hairline)',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: 9,
-                    letterSpacing: '0.16em',
+                    fontSize: 8.5,
+                    letterSpacing: '0.14em',
                     color: 'var(--gold-bright)',
                   }}
                 >
@@ -239,31 +210,31 @@ export function MediaArchive({ onTelemetryChange }: MediaArchiveProps) {
                 <div
                   style={{
                     position: 'absolute',
-                    bottom: 10,
-                    right: 10,
-                    width: 28,
-                    height: 28,
-                    background: 'rgba(5,5,6,0.82)',
-                    border: '1px solid var(--gold-hairline)',
+                    bottom: 9,
+                    right: 9,
+                    width: 26,
+                    height: 26,
+                    background: 'rgba(2,2,3,0.88)',
+                    border: '1px solid var(--border-dark)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: 'var(--gold-bright)',
+                    color: 'var(--text-ivory)',
                   }}
                 >
-                  <Maximize2 size={12} />
+                  <Maximize2 size={11} />
                 </div>
               </div>
 
-              <div style={{ padding: 18 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--gold-muted)', marginBottom: 6 }}>
+              <div style={{ padding: 16 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 9, color: 'var(--gold-muted)', marginBottom: 6 }}>
                   <span>{item.code}</span>
                   <span>{item.durationOrSpec}</span>
                 </div>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 24, fontWeight: 400, marginBottom: 6 }}>
+                <h3 className="studio-title" style={{ fontSize: 18, marginBottom: 6, lineHeight: 1.1 }}>
                   {item.title}
                 </h3>
-                <p style={{ fontSize: 12.5, color: 'var(--text-muted)', lineHeight: 1.6 }}>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--text-muted)', lineHeight: 1.55 }}>
                   {item.caption}
                 </p>
               </div>
@@ -282,37 +253,37 @@ export function MediaArchive({ onTelemetryChange }: MediaArchiveProps) {
             position: 'fixed',
             inset: 0,
             zIndex: 190,
-            background: 'rgba(3,3,5,0.92)',
-            backdropFilter: 'blur(16px)',
+            background: 'rgba(2,2,3,0.94)',
+            backdropFilter: 'blur(12px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: 20,
+            padding: 18,
           }}
         >
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
-              maxWidth: 860,
+              maxWidth: 840,
               width: '100%',
-              background: '#08080a',
-              border: '1px solid var(--gold-hairline-strong)',
-              padding: 20,
+              background: 'var(--bg-surface)',
+              border: 'var(--card-border-width) solid var(--gold-hairline-strong)',
+              padding: 18,
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--gold-primary)' }}>
-                {lightboxItem.code} · {lightboxItem.format}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '0.18em', color: 'var(--gold-primary)' }}>
+                {lightboxItem.code} // {lightboxItem.format}
               </span>
               <button
                 type="button"
                 onClick={() => setLightboxItem(null)}
                 style={{
                   background: 'transparent',
-                  border: '1px solid var(--gold-hairline)',
-                  color: 'var(--gold-bright)',
-                  width: 30,
-                  height: 30,
+                  border: '1px solid var(--border-dark)',
+                  color: 'var(--text-ivory)',
+                  width: 28,
+                  height: 28,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -324,14 +295,14 @@ export function MediaArchive({ onTelemetryChange }: MediaArchiveProps) {
             <img
               src={lightboxItem.image}
               alt={lightboxItem.title}
-              style={{ width: '100%', maxHeight: '64vh', objectFit: 'contain', background: '#040405' }}
+              style={{ width: '100%', maxHeight: '64vh', objectFit: 'contain', background: '#020203', filter: 'var(--img-filter-hover)' }}
             />
-            <div style={{ marginTop: 14, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+            <div style={{ marginTop: 12, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
               <div>
-                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 28, fontWeight: 400 }}>{lightboxItem.title}</h3>
-                <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 4 }}>{lightboxItem.caption}</p>
+                <h3 className="studio-title" style={{ fontSize: 22 }}>{lightboxItem.title}</h3>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>{lightboxItem.caption}</p>
               </div>
-              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--gold-muted)', alignSelf: 'flex-end' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--gold-muted)', alignSelf: 'flex-end' }}>
                 {lightboxItem.credits}
               </div>
             </div>

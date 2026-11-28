@@ -33,17 +33,17 @@ export function AtelierModal({ isOpen, preselectedPiece, onClose }: AtelierModal
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Atelier Privé Studio'OG"
+      aria-label="Contact Studio'OG"
       style={{
         position: 'fixed',
         inset: 0,
         zIndex: 200,
-        background: 'rgba(3, 3, 5, 0.86)',
-        backdropFilter: 'blur(16px)',
+        background: 'rgba(2, 2, 3, 0.9)',
+        backdropFilter: 'blur(12px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: 20,
+        padding: 18,
       }}
       onClick={resetAndClose}
     >
@@ -52,59 +52,57 @@ export function AtelierModal({ isOpen, preselectedPiece, onClose }: AtelierModal
         onClick={(e) => e.stopPropagation()}
         style={{
           width: '100%',
-          maxWidth: 560,
-          background: '#09090b',
-          border: '1px solid var(--gold-hairline-strong)',
-          padding: '32px 34px',
+          maxWidth: 540,
+          background: 'var(--bg-surface)',
+          border: 'var(--card-border-width) solid var(--gold-hairline-strong)',
+          padding: '28px 30px',
           position: 'relative',
-          boxShadow: '0 30px 90px rgba(0, 0, 0, 0.85)',
         }}
       >
         <button
           type="button"
           onClick={resetAndClose}
-          data-cursor="FERMER"
+          data-cursor="X"
           aria-label="Fermer"
           style={{
             position: 'absolute',
-            top: 20,
-            right: 20,
+            top: 18,
+            right: 18,
             background: 'transparent',
-            border: '1px solid var(--gold-hairline)',
-            color: 'var(--gold-bright)',
-            width: 34,
-            height: 34,
+            border: '1px solid var(--border-dark)',
+            color: 'var(--text-ivory)',
+            width: 32,
+            height: 32,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <X size={16} />
+          <X size={15} />
         </button>
 
         <div
           style={{
             fontFamily: 'var(--font-mono)',
             fontSize: 10,
-            letterSpacing: '0.24em',
+            letterSpacing: '0.22em',
             color: 'var(--gold-primary)',
             marginBottom: 8,
           }}
         >
-          ATELIER PRIVÉ · RENDEZ-VOUS &amp; COLLABORATIONS
+          DIRECT LINE // STUDIO’OG
         </div>
 
         <h2
-          className="text-gold-foil"
+          className="studio-title"
           style={{
-            fontFamily: 'var(--font-serif)',
-            fontSize: 38,
-            fontWeight: 400,
+            fontSize: 'clamp(24px, 3.5vw, 34px)',
             lineHeight: 1.05,
-            marginBottom: 12,
+            marginBottom: 14,
+            color: 'var(--text-ivory)',
           }}
         >
-          Entrer dans l’Univers Studio’OG
+          INITIER UN PROJET
         </h2>
 
         {preselectedPiece && (
@@ -112,24 +110,23 @@ export function AtelierModal({ isOpen, preselectedPiece, onClose }: AtelierModal
             style={{
               padding: '8px 12px',
               border: '1px solid var(--gold-hairline)',
-              background: 'rgba(212, 175, 55, 0.06)',
+              background: 'rgba(176, 149, 73, 0.08)',
               fontFamily: 'var(--font-mono)',
-              fontSize: 11,
+              fontSize: 10.5,
               color: 'var(--gold-bright)',
-              marginBottom: 18,
+              marginBottom: 16,
             }}
           >
-            PIÈCE / PATRON SÉLECTIONNÉ : {preselectedPiece}
+            REF // {preselectedPiece}
           </div>
         )}
 
         {submitted ? (
-          <div style={{ padding: '26px 0', textAlign: 'center' }}>
+          <div style={{ padding: '24px 0', textAlign: 'center' }}>
             <div
               style={{
-                width: 52,
-                height: 52,
-                borderRadius: 99,
+                width: 48,
+                height: 48,
                 border: '1px solid var(--gold-primary)',
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -138,17 +135,10 @@ export function AtelierModal({ isOpen, preselectedPiece, onClose }: AtelierModal
                 marginBottom: 16,
               }}
             >
-              <Check size={24} />
+              <Check size={22} />
             </div>
-            <p
-              style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: 26,
-                color: 'var(--text-ivory)',
-                marginBottom: 8,
-              }}
-            >
-              Votre demande est transmise à l’Atelier.
+            <p className="studio-title" style={{ fontSize: 20, color: 'var(--text-ivory)', marginBottom: 8 }}>
+              TRANSMISSION REÇUE
             </p>
             <p
               style={{
@@ -156,74 +146,61 @@ export function AtelierModal({ isOpen, preselectedPiece, onClose }: AtelierModal
                 fontSize: 11,
                 color: 'var(--text-muted)',
                 lineHeight: 1.7,
-                marginBottom: 24,
+                marginBottom: 22,
               }}
             >
-              Studio’OG vous répondra sous 24h pour convenir d’un échange privé, d’un prêt presse ou d’une création sur-mesure.
+              Studio’OG revient vers vous sous 24h pour un échange privé, prêt presse ou patronage.
             </p>
             <button type="button" onClick={resetAndClose} className="gold-solid-btn">
-              RETOUR À L’EXPOSITION
+              RETOUR
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)', letterSpacing: '0.16em' }}>
-                  NOM / MAISON
+          <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 13 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--text-muted)', letterSpacing: '0.14em' }}>
+                  NOM / COLLECTIF
                 </span>
-                <input
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Votre nom"
-                  style={inputStyle}
-                />
+                <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Nom" style={inputStyle} />
               </label>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)', letterSpacing: '0.16em' }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--text-muted)', letterSpacing: '0.14em' }}>
                   EMAIL
                 </span>
-                <input
-                  required
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="contact@maison.fr"
-                  style={inputStyle}
-                />
+                <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="contact@..." style={inputStyle} />
               </label>
             </div>
 
-            <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)', letterSpacing: '0.16em' }}>
-                OBJET DE LA DEMANDE
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--text-muted)', letterSpacing: '0.14em' }}>
+                TYPE
               </span>
               <select value={purpose} onChange={(e) => setPurpose(e.target.value)} style={inputStyle}>
-                <option value="Shooting / Éditorial">Shooting / Éditorial &amp; Prêt Presse</option>
-                <option value="Création Sur-Mesure">Création Sur-Mesure / Pièce Unique</option>
-                <option value="Patronage & Collaboration">Patronage Futuriste / Collaboration Studio</option>
-                <option value="Direction Artistique & Son">Direction Artistique, Visuels &amp; Son</option>
+                <option value="Shooting / Éditorial">Shooting / Éditorial &amp; Prêt</option>
+                <option value="Création Sur-Mesure">Pièce Sur-Mesure / Prototype</option>
+                <option value="Patronage & Collaboration">Patronage Futuriste / Collab</option>
+                <option value="Direction Artistique & Son">Visuels, Média &amp; Son</option>
               </select>
             </label>
 
-            <label style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)', letterSpacing: '0.16em' }}>
-                PROJET / NOTE
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--text-muted)', letterSpacing: '0.14em' }}>
+                MESSAGE
               </span>
               <textarea
                 required
                 rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Décrivez votre projet, date de shooting, ou demande de patron..."
+                placeholder="Détails du projet, dates, références..."
                 style={{ ...inputStyle, resize: 'vertical' }}
               />
             </label>
 
-            <button type="submit" className="gold-solid-btn" style={{ marginTop: 6 }}>
+            <button type="submit" className="gold-solid-btn" style={{ marginTop: 4 }}>
               <Send size={13} />
-              <span>TRANSMETTRE À STUDIO’OG</span>
+              <span>ENVOYER</span>
             </button>
           </form>
         )}
@@ -233,12 +210,12 @@ export function AtelierModal({ isOpen, preselectedPiece, onClose }: AtelierModal
 }
 
 const inputStyle: React.CSSProperties = {
-  background: '#050506',
-  border: '1px solid rgba(212, 175, 55, 0.28)',
-  color: '#f4efe6',
-  padding: '11px 13px',
+  background: '#020203',
+  border: '1px solid rgba(255, 255, 255, 0.12)',
+  color: '#ecebe8',
+  padding: '10px 12px',
   fontFamily: 'var(--font-mono)',
-  fontSize: 12,
+  fontSize: 11.5,
   outline: 'none',
   width: '100%',
 };

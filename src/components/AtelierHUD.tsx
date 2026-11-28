@@ -1,9 +1,13 @@
 import { Volume2, VolumeX, Sparkles, ArrowUpRight, Layers, Scissors, Film, Radio } from 'lucide-react';
 import type { StudioSection } from '../data/studioData';
 
+export type DarkTheme = 'brutalist' | 'underground';
+
 interface AtelierHUDProps {
   activeSection: StudioSection;
   onSelectSection: (section: StudioSection) => void;
+  theme: DarkTheme;
+  onChangeTheme: (theme: DarkTheme) => void;
   spotlightEnabled: boolean;
   onToggleSpotlight: () => void;
   isAudioPlaying: boolean;
@@ -17,12 +21,14 @@ const NAV_ITEMS: Array<{ id: StudioSection; num: string; label: string; icon: ty
   { id: 'creations', num: '01', label: 'CRÉATIONS', icon: Layers },
   { id: 'patrons', num: '02', label: 'PATRONS', icon: Scissors },
   { id: 'media', num: '03', label: 'VISUELS', icon: Film },
-  { id: 'sons', num: '04', label: 'SONS & MANIFESTE', icon: Radio },
+  { id: 'sons', num: '04', label: 'SONS', icon: Radio },
 ];
 
 export function AtelierHUD({
   activeSection,
   onSelectSection,
+  theme,
+  onChangeTheme,
   spotlightEnabled,
   onToggleSpotlight,
   isAudioPlaying,
@@ -33,85 +39,133 @@ export function AtelierHUD({
 }: AtelierHUDProps) {
   return (
     <header className="hud-frame">
-      {/* Top Row: Monogram Left / Mode Switcher Right */}
+      {/* Top Row: Brand Left / Theme Switcher Center / Navigation Right */}
       <div
         style={{
           display: 'flex',
           alignItems: 'flex-start',
           justifyContent: 'space-between',
-          gap: 12,
+          gap: 10,
           flexWrap: 'wrap',
         }}
       >
-        {/* Top-Left Brand Viewfinder */}
+        {/* Top-Left Brand Mark */}
         <button
           type="button"
           onClick={() => onSelectSection('creations')}
-          data-cursor="ACCUEIL"
+          data-cursor="INDEX"
           className="hud-interactive hud-pill corner-marks"
           style={{
-            padding: '10px 16px',
+            padding: '8px 14px',
             textAlign: 'left',
             display: 'flex',
             alignItems: 'center',
-            gap: 14,
+            gap: 12,
             color: 'inherit',
           }}
         >
           <div
+            className="studio-title"
             style={{
-              width: 34,
-              height: 34,
+              width: 32,
+              height: 32,
               border: '1px solid var(--gold-primary)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontFamily: 'var(--font-serif)',
-              fontSize: 15,
-              letterSpacing: '0.1em',
-              color: 'var(--gold-bright)',
-              background: 'rgba(212, 175, 55, 0.08)',
+              fontSize: 13,
+              color: theme === 'underground' ? '#040404' : 'var(--gold-bright)',
+              background: theme === 'underground' ? 'var(--gold-primary)' : 'rgba(176, 149, 73, 0.08)',
             }}
           >
             OG
           </div>
           <div>
             <div
-              className="text-gold-foil"
+              className="studio-title"
               style={{
-                fontFamily: 'var(--font-serif)',
-                fontSize: 22,
-                fontWeight: 500,
-                letterSpacing: '0.18em',
+                fontSize: theme === 'underground' ? 22 : 16,
                 lineHeight: 1,
+                color: 'var(--text-ivory)',
               }}
             >
-              STUDIO’OG
+              STUDIO<span className="text-gold-accent">’OG</span>
             </div>
             <div
               className="hide-mobile"
               style={{
                 fontFamily: 'var(--font-mono)',
                 fontSize: 9,
-                letterSpacing: '0.2em',
+                letterSpacing: '0.18em',
                 color: 'var(--text-muted)',
                 marginTop: 4,
               }}
             >
-              NOIR &amp; OR · MODE FUTURISTE · PARIS
+              {theme === 'brutalist' ? 'LAB // DARK BRUTALISTE' : 'ARCHIVE // DARK UNDERGROUND'}
             </div>
           </div>
         </button>
 
-        {/* Top-Right 4-Pillar Spatial Switcher */}
+        {/* Top-Center: Live 2-Version Dark Style Switcher */}
+        <div
+          className="hud-interactive hud-pill"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            padding: 3,
+            gap: 3,
+            borderColor: 'var(--gold-hairline-strong)',
+          }}
+          role="group"
+          aria-label="Choisir la direction artistique"
+        >
+          <button
+            type="button"
+            onClick={() => onChangeTheme('brutalist')}
+            data-cursor="V1"
+            style={{
+              padding: '7px 11px',
+              fontFamily: 'var(--font-mono)',
+              fontSize: 9.5,
+              letterSpacing: '0.12em',
+              fontWeight: theme === 'brutalist' ? 600 : 400,
+              border: 'none',
+              background: theme === 'brutalist' ? 'var(--gold-primary)' : 'transparent',
+              color: theme === 'brutalist' ? '#020203' : 'var(--text-muted)',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            V1 · BRUTALISTE
+          </button>
+          <button
+            type="button"
+            onClick={() => onChangeTheme('underground')}
+            data-cursor="V2"
+            style={{
+              padding: '7px 11px',
+              fontFamily: 'var(--font-mono)',
+              fontSize: 9.5,
+              letterSpacing: '0.12em',
+              fontWeight: theme === 'underground' ? 600 : 400,
+              border: 'none',
+              background: theme === 'underground' ? 'var(--gold-primary)' : 'transparent',
+              color: theme === 'underground' ? '#040404' : 'var(--text-muted)',
+              transition: 'all 0.2s ease',
+            }}
+          >
+            V2 · UNDERGROUND
+          </button>
+        </div>
+
+        {/* Top-Right 4-Pillar Navigation */}
         <nav
           aria-label="Navigation principale Studio'OG"
           className="hud-interactive hud-pill"
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 4,
-            padding: 4,
+            gap: 3,
+            padding: 3,
             flexWrap: 'wrap',
           }}
         >
@@ -123,11 +177,11 @@ export function AtelierHUD({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectSection(item.id)}
-                data-cursor="OUVRIR"
+                data-cursor={item.num}
                 className={`hud-btn ${isActive ? 'active' : ''}`}
               >
-                <Icon size={12} strokeWidth={1.6} />
-                <span className="hide-mobile" style={{ opacity: isActive ? 0.75 : 0.5 }}>
+                <Icon size={12} strokeWidth={1.8} />
+                <span className="hide-mobile" style={{ opacity: isActive ? 0.8 : 0.45 }}>
                   {item.num}
                 </span>
                 <span>{item.label}</span>
@@ -137,52 +191,45 @@ export function AtelierHUD({
         </nav>
       </div>
 
-      {/* Bottom Row: Audio + Telemetry Left / Spotlight + Private Atelier Right */}
+      {/* Bottom Row: Audio + Telemetry Left / Spotlight + Contact Right */}
       <div
         style={{
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
-          gap: 12,
+          gap: 10,
         }}
       >
-        {/* Bottom-Left: Live Sound Deck Pill + Telemetry */}
         <div
           className="hud-interactive"
-          style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}
+          style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}
         >
           <button
             type="button"
             onClick={onToggleAudio}
-            data-cursor={isAudioPlaying ? 'PAUSE' : 'SON'}
+            data-cursor={isAudioPlaying ? 'MUTE' : 'SON'}
             className="hud-pill"
             style={{
-              padding: '9px 14px',
+              padding: '8px 13px',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 10,
+              gap: 9,
               color: isAudioPlaying ? 'var(--gold-bright)' : 'var(--text-muted)',
               fontFamily: 'var(--font-mono)',
               fontSize: 10,
-              letterSpacing: '0.16em',
+              letterSpacing: '0.14em',
               textTransform: 'uppercase',
             }}
           >
-            {isAudioPlaying ? (
-              <Volume2 size={14} color="#d4af37" />
-            ) : (
-              <VolumeX size={14} />
-            )}
-            <span>{isAudioPlaying ? `ON AIR · ${activeTrackTitle}` : 'ACTIVER LE SON'}</span>
+            {isAudioPlaying ? <Volume2 size={13} color="var(--gold-bright)" /> : <VolumeX size={13} />}
+            <span>{isAudioPlaying ? `LIVE // ${activeTrackTitle}` : 'AUDIO OFF'}</span>
             {isAudioPlaying && (
               <span
                 style={{
                   width: 6,
                   height: 6,
-                  borderRadius: 99,
                   background: 'var(--gold-bright)',
-                  boxShadow: '0 0 10px var(--gold-primary)',
-                  animation: 'pulseGold 1.4s ease-in-out infinite',
+                  animation: 'pulseGold 1.2s ease-in-out infinite',
                 }}
               />
             )}
@@ -191,10 +238,10 @@ export function AtelierHUD({
           <div
             className="hud-pill hide-mobile"
             style={{
-              padding: '9px 14px',
+              padding: '8px 13px',
               fontFamily: 'var(--font-mono)',
-              fontSize: 10,
-              letterSpacing: '0.16em',
+              fontSize: 9.5,
+              letterSpacing: '0.14em',
               color: 'var(--text-muted)',
               textTransform: 'uppercase',
             }}
@@ -203,27 +250,25 @@ export function AtelierHUD({
           </div>
         </div>
 
-        {/* Bottom-Right: Studio Light + Atelier Privé */}
-        <div className="hud-interactive" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div className="hud-interactive" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <button
             type="button"
             onClick={onToggleSpotlight}
-            data-cursor="LUMIÈRE"
+            data-cursor="SPOT"
             className="hud-pill hide-mobile"
-            title="Activer / désactiver le projecteur doré"
             style={{
-              padding: '9px 12px',
+              padding: '8px 11px',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 7,
+              gap: 6,
               color: spotlightEnabled ? 'var(--gold-primary)' : 'var(--text-muted)',
               fontFamily: 'var(--font-mono)',
-              fontSize: 10,
-              letterSpacing: '0.14em',
+              fontSize: 9.5,
+              letterSpacing: '0.12em',
               textTransform: 'uppercase',
             }}
           >
-            <Sparkles size={13} />
+            <Sparkles size={12} />
             <span>SPOT {spotlightEnabled ? 'ON' : 'OFF'}</span>
           </button>
 
@@ -232,9 +277,9 @@ export function AtelierHUD({
             onClick={onOpenBooking}
             data-cursor="CONTACT"
             className="gold-outline-btn"
-            style={{ padding: '9px 15px' }}
+            style={{ padding: '8px 14px' }}
           >
-            <span>ATELIER PRIVÉ</span>
+            <span>BOOK / CONTACT</span>
             <ArrowUpRight size={13} />
           </button>
         </div>

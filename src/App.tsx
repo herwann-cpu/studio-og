@@ -1,24 +1,39 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { SONIC_TRACKS, type SonicTrack, type StudioSection } from './data/studioData';
 import { soundEngine } from './audio/soundEngine';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
-import { AtelierHUD } from './components/AtelierHUD';
+import { AtelierHUD, type DarkTheme } from './components/AtelierHUD';
 import { RunwayStage } from './components/RunwayStage';
 import { PatternLab } from './components/PatternLab';
 import { MediaArchive } from './components/MediaArchive';
 import { SonicManifesto } from './components/SonicManifesto';
 import { AtelierModal } from './components/AtelierModal';
 
+function getInitialTheme(): DarkTheme {
+  const params = new URLSearchParams(window.location.search);
+  const style = params.get('style');
+  if (style === 'underground' || style === 'v2') return 'underground';
+  return 'brutalist';
+}
+
 export function App() {
   const [loaded, setLoaded] = useState(false);
+  const [theme, setTheme] = useState<DarkTheme>(getInitialTheme);
   const [activeSection, setActiveSection] = useState<StudioSection>('creations');
   const [spotlightEnabled, setSpotlightEnabled] = useState(true);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [activeTrackId, setActiveTrackId] = useState<SonicTrack['id']>('obsidienne');
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingPiece, setBookingPiece] = useState<string | undefined>(undefined);
-  const [telemetry, setTelemetry] = useState('DÉFILÉ SPATIAL · OG-01 / 05');
+  const [telemetry, setTelemetry] = useState('RUNWAY // OG-01 / 05');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const url = new URL(window.location.href);
+    url.searchParams.set('style', theme);
+    window.history.replaceState({}, '', url.toString());
+  }, [theme]);
 
   const activeTrack = SONIC_TRACKS.find((t) => t.id === activeTrackId) || SONIC_TRACKS[0];
 
@@ -49,18 +64,18 @@ export function App() {
   }, []);
 
   return (
-    <div style={{ minHeight: '100vh', position: 'relative', background: 'var(--bg-obsidian)' }}>
+    <div data-theme={theme} style={{ minHeight: '100vh', position: 'relative', background: 'var(--bg-obsidian)' }}>
       {!loaded && <Preloader onDone={() => setLoaded(true)} />}
 
-      {/* Ambient Atmospheric Layers */}
       <div className="atelier-grid-bg" />
       <div className="atelier-grain" />
       <CustomCursor spotlightEnabled={spotlightEnabled} />
 
-      {/* Corner-Anchored Atelier HUD */}
       <AtelierHUD
         activeSection={activeSection}
         onSelectSection={handleSelectSection}
+        theme={theme}
+        onChangeTheme={setTheme}
         spotlightEnabled={spotlightEnabled}
         onToggleSpotlight={() => setSpotlightEnabled((v) => !v)}
         isAudioPlaying={isAudioPlaying}
@@ -70,10 +85,10 @@ export function App() {
         telemetryText={telemetry}
       />
 
-      {/* Active Spatial View */}
       <main>
         {activeSection === 'creations' && (
           <RunwayStage
+            theme={theme}
             onOpenBooking={handleOpenBooking}
             onGoToPatterns={() => handleSelectSection('patrons')}
             onTelemetryChange={setTelemetry}
@@ -98,7 +113,6 @@ export function App() {
         )}
       </main>
 
-      {/* Private Atelier / Booking Modal */}
       <AtelierModal
         isOpen={bookingOpen}
         preselectedPiece={bookingPiece}

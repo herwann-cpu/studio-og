@@ -1,20 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Eye, Scissors, X, ArrowUpRight, Layers } from 'lucide-react';
 import { CREATIONS, type CreationPiece } from '../data/studioData';
+import type { DarkTheme } from './AtelierHUD';
 
 interface RunwayStageProps {
+  theme: DarkTheme;
   onOpenBooking: (pieceTitle?: string) => void;
   onGoToPatterns: () => void;
   onTelemetryChange: (text: string) => void;
 }
 
-/**
- * Unconventional horizontal spatial runway stage with:
- * - Vertical wheel -> horizontal glide + click-drag + keyboard arrows
- * - "Calque Patron" (Pattern X-Ray) gold blueprint overlay directly over garments
- * - Split-screen Couture Dossier drawer
- */
-export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }: RunwayStageProps) {
+export function RunwayStage({ theme, onOpenBooking, onGoToPatterns, onTelemetryChange }: RunwayStageProps) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [xrayMode, setXrayMode] = useState(false);
   const [selectedPiece, setSelectedPiece] = useState<CreationPiece | null>(null);
@@ -22,14 +18,15 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
   const [isDragging, setIsDragging] = useState(false);
   const dragState = useRef({ startX: 0, scrollLeft: 0, moved: false });
 
+  const isUnderground = theme === 'underground';
+
   useEffect(() => {
     const piece = CREATIONS[activeIndex] || CREATIONS[0];
     onTelemetryChange(
-      `DÉFILÉ SPATIAL · ${piece.code} / 0${CREATIONS.length} · ${xrayMode ? 'CALQUE PATRON ACTIF' : 'MOLETTE OU GLISSER →'}`
+      `${isUnderground ? 'ARCHIVE' : 'RUNWAY'} // ${piece.code} / 0${CREATIONS.length} // ${xrayMode ? 'PATRON X-RAY ON' : 'SCROLL →'}`
     );
-  }, [activeIndex, xrayMode, onTelemetryChange]);
+  }, [activeIndex, xrayMode, isUnderground, onTelemetryChange]);
 
-  // Convert vertical mouse wheel to horizontal glide on the runway
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
@@ -47,11 +44,8 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
         if (e.key === 'Escape') setSelectedPiece(null);
         return;
       }
-      if (e.key === 'ArrowRight') {
-        el.scrollBy({ left: 460, behavior: 'smooth' });
-      } else if (e.key === 'ArrowLeft') {
-        el.scrollBy({ left: -460, behavior: 'smooth' });
-      }
+      if (e.key === 'ArrowRight') el.scrollBy({ left: 460, behavior: 'smooth' });
+      else if (e.key === 'ArrowLeft') el.scrollBy({ left: -460, behavior: 'smooth' });
     };
 
     el.addEventListener('wheel', onWheel, { passive: false });
@@ -86,10 +80,7 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
   };
 
   const onMouseUp = () => setIsDragging(false);
-
-  const nudge = (dir: -1 | 1) => {
-    trackRef.current?.scrollBy({ left: dir * 480, behavior: 'smooth' });
-  };
+  const nudge = (dir: -1 | 1) => trackRef.current?.scrollBy({ left: dir * 480, behavior: 'smooth' });
 
   return (
     <section
@@ -103,7 +94,28 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
         justifyContent: 'center',
       }}
     >
-      {/* Subtle Horizontal Golden Horizon Thread */}
+      {/* Underground Giant Background Watermark */}
+      {isUnderground && (
+        <div
+          aria-hidden="true"
+          className="studio-title"
+          style={{
+            position: 'absolute',
+            left: '4vw',
+            bottom: '10vh',
+            fontSize: 'clamp(140px, 26vw, 340px)',
+            lineHeight: 0.8,
+            color: 'rgba(240, 236, 226, 0.032)',
+            pointerEvents: 'none',
+            userSelect: 'none',
+            zIndex: 1,
+          }}
+        >
+          OG//0{activeIndex + 1}
+        </div>
+      )}
+
+      {/* Subtle Horizontal Horizon Line */}
       <div
         style={{
           position: 'absolute',
@@ -111,7 +123,9 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
           right: 0,
           top: '50%',
           height: 1,
-          background: 'linear-gradient(90deg, transparent, rgba(212,175,55,0.22) 15%, rgba(212,175,55,0.22) 85%, transparent)',
+          background: isUnderground
+            ? 'rgba(240, 236, 226, 0.07)'
+            : 'linear-gradient(90deg, transparent, rgba(176,149,73,0.22) 15%, rgba(176,149,73,0.22) 85%, transparent)',
           pointerEvents: 'none',
           zIndex: 1,
         }}
@@ -121,71 +135,70 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
       <div
         style={{
           position: 'absolute',
-          top: 90,
-          left: 26,
-          right: 26,
+          top: 84,
+          left: 22,
+          right: 22,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           zIndex: 20,
           pointerEvents: 'none',
           flexWrap: 'wrap',
-          gap: 12,
+          gap: 10,
         }}
       >
-        <div style={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
           <button
             type="button"
             onClick={() => setXrayMode((v) => !v)}
-            data-cursor="PATRON"
+            data-cursor="X-RAY"
             className="hud-pill"
             style={{
-              padding: '8px 14px',
+              padding: '7px 13px',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 9,
+              gap: 8,
               fontFamily: 'var(--font-mono)',
               fontSize: 10,
-              letterSpacing: '0.16em',
-              color: xrayMode ? '#050505' : 'var(--gold-bright)',
-              background: xrayMode ? 'var(--gold-primary)' : 'rgba(8,8,10,0.82)',
+              letterSpacing: '0.14em',
+              color: xrayMode ? '#020203' : 'var(--gold-bright)',
+              background: xrayMode ? 'var(--gold-primary)' : 'rgba(4,4,6,0.86)',
               borderColor: xrayMode ? 'var(--gold-bright)' : 'var(--gold-hairline-strong)',
-              transition: 'all 0.3s ease',
             }}
           >
             <Scissors size={12} />
-            <span>CALQUE PATRON {xrayMode ? 'ACTIF' : 'OFF'}</span>
+            <span>CALQUE PATRON [{xrayMode ? 'ON' : 'OFF'}]</span>
           </button>
 
           <button
             type="button"
             onClick={onGoToPatterns}
-            data-cursor="LABO"
+            data-cursor="CAD"
             className="hud-pill hide-mobile"
             style={{
-              padding: '8px 13px',
+              padding: '7px 12px',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 7,
               fontFamily: 'var(--font-mono)',
               fontSize: 10,
-              letterSpacing: '0.14em',
+              letterSpacing: '0.12em',
               color: 'var(--text-muted)',
             }}
           >
-            <Layers size={12} color="#d4af37" />
-            <span>OUVRIR TABLE DE PATRONAGE</span>
+            <Layers size={12} color="var(--gold-primary)" />
+            <span>TABLE PATRONAGE →</span>
           </button>
         </div>
 
-        <div className="hide-mobile" style={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div className="hide-mobile" style={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center', gap: 6 }}>
           <button
             type="button"
             onClick={() => nudge(-1)}
             aria-label="Précédent"
-            data-cursor="GAUCHE"
+            data-cursor="←"
             className="hud-pill"
-            style={{ width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold-bright)' }}
+            style={{ width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-ivory)' }}
           >
             <ArrowLeft size={14} />
           </button>
@@ -193,16 +206,16 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
             type="button"
             onClick={() => nudge(1)}
             aria-label="Suivant"
-            data-cursor="DROITE"
+            data-cursor="→"
             className="hud-pill"
-            style={{ width: 34, height: 34, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--gold-bright)' }}
+            style={{ width: 32, height: 32, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-ivory)' }}
           >
             <ArrowRight size={14} />
           </button>
         </div>
       </div>
 
-      {/* Horizontal Spatial Track */}
+      {/* Horizontal Runway Track */}
       <div
         ref={trackRef}
         onScroll={handleScroll}
@@ -210,70 +223,63 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
         onMouseMove={onMouseMove}
         onMouseUp={onMouseUp}
         onMouseLeave={onMouseUp}
-        data-cursor="GLISSER"
+        data-cursor="DRAG"
         className="runway-scroll-container"
         style={{ zIndex: 5, userSelect: 'none' }}
       >
-        {/* Editorial Opening Manifesto Monolith */}
+        {/* Opening Monolith */}
         <div
           style={{
             flex: '0 0 auto',
-            width: 'min(420px, 84vw)',
-            paddingRight: 20,
+            width: 'min(440px, 86vw)',
+            paddingRight: 16,
           }}
         >
           <div
             style={{
               fontFamily: 'var(--font-mono)',
               fontSize: 10,
-              letterSpacing: '0.28em',
+              letterSpacing: '0.22em',
               color: 'var(--gold-primary)',
-              marginBottom: 18,
+              marginBottom: 14,
             }}
           >
-            COLLECTION INAUGURALE · ACTE I
+            {isUnderground ? 'DROP 01 // ARCHIVE BRUTE // 2026' : 'PROTOTYPE 01 // MODE FUTURISTE // 2026'}
           </div>
 
           <h1
+            className="studio-title"
             style={{
-              fontFamily: 'var(--font-serif)',
-              fontSize: 'clamp(48px, 6.2vw, 84px)',
-              fontWeight: 300,
-              lineHeight: 0.96,
-              letterSpacing: '0.02em',
-              marginBottom: 22,
+              fontSize: isUnderground ? 'clamp(52px, 7.5vw, 96px)' : 'clamp(34px, 4.4vw, 58px)',
+              lineHeight: isUnderground ? 0.92 : 1.04,
+              marginBottom: 20,
+              color: 'var(--text-ivory)',
             }}
           >
-            L’Ombre <span className="text-gold-foil" style={{ fontStyle: 'italic' }}>Sculpte</span>,
+            NOIR BRUT.
             <br />
-            L’Or <span className="text-gold-foil">Révèle</span>.
+            <span className={isUnderground ? 'underground-stamp' : 'text-gold-accent'}>
+              LIGNE D’OR.
+            </span>
           </h1>
 
           <p
             style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 13.5,
+              fontFamily: 'var(--font-mono)',
+              fontSize: 11.5,
               lineHeight: 1.75,
               color: 'var(--text-muted)',
-              maxWidth: 360,
-              marginBottom: 28,
+              maxWidth: 380,
+              marginBottom: 26,
             }}
           >
-            Laboratoire de mode futuriste où le <strong style={{ color: 'var(--text-ivory)', fontWeight: 500 }}>patronage architectural</strong>, les{' '}
-            <strong style={{ color: 'var(--text-ivory)', fontWeight: 500 }}>silhouettes noires &amp; or</strong>, l’image et le son fusionnent en une seule matière.
+            STUDIO’OG — Patronage architectural, silhouettes futuristes, visuels sombres et paysages sonores.
           </p>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              onClick={() => nudge(1)}
-              data-cursor="ENTRER"
-              className="gold-solid-btn"
-            >
-              <span>EXPLORER LE DÉFILÉ</span>
-              <ArrowRight size={14} />
-            </button>
-          </div>
+          <button type="button" onClick={() => nudge(1)} data-cursor="GO" className="gold-solid-btn">
+            <span>ENTRER DANS L’ARCHIVE</span>
+            <ArrowRight size={14} />
+          </button>
         </div>
 
         {/* Silhouette Cards */}
@@ -283,63 +289,53 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
             <article
               key={piece.id}
               onClick={() => {
-                if (!dragState.current.moved) {
-                  setSelectedPiece(piece);
-                }
+                if (!dragState.current.moved) setSelectedPiece(piece);
               }}
-              data-cursor="INSPECTER"
+              data-cursor="OPEN"
+              className="dark-editorial-card"
               style={{
                 flex: '0 0 auto',
-                width: isLandscape ? 'min(480px, 84vw)' : 'min(360px, 78vw)',
-                transform: `translateY(${piece.elevationOffset}px)`,
-                transition: 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)',
+                width: isLandscape ? 'min(470px, 84vw)' : 'min(350px, 78vw)',
+                transform: `translateY(${isUnderground ? piece.elevationOffset * 0.65 : piece.elevationOffset}px)`,
                 position: 'relative',
               }}
             >
-              {/* Technical Index Above Card */}
+              {/* Header Spec Line */}
               <div
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  marginBottom: 10,
+                  marginBottom: 8,
                   fontFamily: 'var(--font-mono)',
-                  fontSize: 10,
-                  letterSpacing: '0.18em',
+                  fontSize: 9.5,
+                  letterSpacing: '0.16em',
                   color: 'var(--gold-primary)',
                 }}
               >
-                <span>
-                  {piece.code} — {piece.act}
-                </span>
-                <span style={{ color: 'var(--text-muted)' }}>0{index + 1}</span>
+                <span>{piece.code} // {piece.category.toUpperCase()}</span>
+                <span style={{ color: 'var(--text-muted)' }}>[0{index + 1}]</span>
               </div>
 
-              {/* Frame Container */}
+              {/* Image Frame */}
               <div
                 className="corner-marks"
                 style={{
                   position: 'relative',
                   aspectRatio: isLandscape ? '4 / 3' : '3 / 4',
-                  maxHeight: '56vh',
+                  maxHeight: '55vh',
                   width: '100%',
                   overflow: 'hidden',
-                  border: '1px solid var(--gold-hairline)',
-                  background: '#08080a',
-                  boxShadow: '0 26px 70px rgba(0, 0, 0, 0.72)',
+                  border: 'var(--card-border-width) solid var(--border-dark)',
+                  background: '#020203',
                 }}
               >
                 <img
                   src={piece.image}
-                  alt={`${piece.title} — ${piece.subtitle}`}
+                  alt={piece.title}
                   draggable={false}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    filter: xrayMode ? 'brightness(0.45) contrast(1.25) saturate(0.6)' : 'contrast(1.04)',
-                    transition: 'filter 0.45s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)',
-                  }}
+                  className="dark-editorial-img"
+                  style={xrayMode ? { filter: 'grayscale(100%) brightness(0.32) contrast(1.4)' } : undefined}
                 />
 
                 {/* Pattern X-Ray SVG Overlay */}
@@ -347,25 +343,18 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
                   <svg
                     viewBox="0 0 300 400"
                     preserveAspectRatio="none"
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      width: '100%',
-                      height: '100%',
-                      pointerEvents: 'none',
-                    }}
+                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
                   >
                     <defs>
-                      <pattern id={`grid-${piece.id}`} width="25" height="25" patternUnits="userSpaceOnUse">
-                        <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(212,175,55,0.18)" strokeWidth="0.6" />
+                      <pattern id={`grid-${piece.id}`} width="24" height="24" patternUnits="userSpaceOnUse">
+                        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(176,149,73,0.18)" strokeWidth="0.6" />
                       </pattern>
                     </defs>
                     <rect width="300" height="400" fill={`url(#grid-${piece.id})`} />
-                    {/* Architectural Golden Pattern Cut Lines */}
                     <path
                       d="M 65 55 L 150 38 L 235 55 L 252 175 L 222 360 L 78 360 L 48 175 Z"
                       fill="none"
-                      stroke="#f5e3a3"
+                      stroke="#e0b93b"
                       strokeWidth="1.2"
                       strokeDasharray="6 4"
                       className="animate-draw"
@@ -373,54 +362,48 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
                     <path
                       d="M 150 38 L 150 360 M 65 130 Q 150 165 235 130 M 85 245 L 215 245"
                       fill="none"
-                      stroke="#d4af37"
+                      stroke="#b09549"
                       strokeWidth="0.9"
                     />
-                    {/* Measurement markers */}
-                    <circle cx="150" cy="148" r="4" fill="none" stroke="#f5e3a3" strokeWidth="1" />
-                    <circle cx="65" cy="55" r="3" fill="#d4af37" />
-                    <circle cx="235" cy="55" r="3" fill="#d4af37" />
-                    <text x="16" y="28" fill="#f5e3a3" fontSize="9" fontFamily="JetBrains Mono, monospace">
-                      BLOCS: {piece.patternSpec.blocks} · {piece.patternSpec.drapeAngle}
+                    <text x="14" y="24" fill="#e0b93b" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">
+                      BLOCS:{piece.patternSpec.blocks} // {piece.patternSpec.drapeAngle}
                     </text>
-                    <text x="16" y="385" fill="#d4af37" fontSize="9" fontFamily="JetBrains Mono, monospace">
-                      MARGE: {piece.patternSpec.seamAllowance}
+                    <text x="14" y="386" fill="#b09549" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">
+                      {piece.patternSpec.seamAllowance}
                     </text>
                   </svg>
                 )}
 
-                {/* Hover Inspect Tag */}
                 <div
                   style={{
                     position: 'absolute',
-                    bottom: 12,
-                    right: 12,
-                    padding: '6px 10px',
-                    background: 'rgba(5, 5, 6, 0.82)',
+                    bottom: 10,
+                    right: 10,
+                    padding: '5px 9px',
+                    background: 'rgba(2, 2, 3, 0.88)',
                     border: '1px solid var(--gold-hairline)',
                     fontFamily: 'var(--font-mono)',
                     fontSize: 9,
-                    letterSpacing: '0.16em',
+                    letterSpacing: '0.14em',
                     color: 'var(--gold-bright)',
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: 6,
+                    gap: 5,
                   }}
                 >
                   <Eye size={11} />
-                  <span>DOSSIER</span>
+                  <span>SPEC</span>
                 </div>
               </div>
 
-              {/* Editorial Title Below Card */}
-              <div style={{ marginTop: 14 }}>
+              {/* Title & Spec Below */}
+              <div style={{ marginTop: 12 }}>
                 <h2
+                  className="studio-title"
                   style={{
-                    fontFamily: 'var(--font-serif)',
-                    fontSize: 28,
-                    fontWeight: 400,
+                    fontSize: isUnderground ? 28 : 19,
                     color: 'var(--text-ivory)',
-                    lineHeight: 1.1,
+                    lineHeight: 1.05,
                   }}
                 >
                   {piece.title}
@@ -428,7 +411,7 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
                 <p
                   style={{
                     fontFamily: 'var(--font-mono)',
-                    fontSize: 10.5,
+                    fontSize: 10,
                     color: 'var(--text-muted)',
                     marginTop: 5,
                     lineHeight: 1.5,
@@ -441,33 +424,33 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
           );
         })}
 
-        {/* End Spacer Card -> Direct Jump to Pattern Lab */}
+        {/* End Card -> Jump to Pattern Lab */}
         <div
           style={{
             flex: '0 0 auto',
             width: 'min(320px, 78vw)',
-            border: '1px dashed var(--gold-hairline-strong)',
-            padding: 30,
-            background: 'rgba(212, 175, 55, 0.03)',
+            border: 'var(--card-border-width) dashed var(--gold-hairline-strong)',
+            padding: 26,
+            background: 'var(--bg-surface)',
           }}
         >
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--gold-primary)', marginBottom: 12 }}>
-            SUITE DE L’EXPÉRIENCE
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '0.18em', color: 'var(--gold-primary)', marginBottom: 10 }}>
+            NEXT // 02
           </div>
-          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 32, fontWeight: 400, marginBottom: 14 }}>
-            Derrière la Silhouette : Le Patronage
+          <h3 className="studio-title" style={{ fontSize: isUnderground ? 30 : 21, marginBottom: 12, lineHeight: 1.05 }}>
+            LABO PATRONAGE
           </h3>
-          <p style={{ fontSize: 12.5, color: 'var(--text-muted)', lineHeight: 1.7, marginBottom: 22 }}>
-            Inspectez les plans de coupe vectoriels, marges de couture et blocs géométriques de l’atelier.
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)', lineHeight: 1.65, marginBottom: 20 }}>
+            Plans de coupe CAD vectoriels, marges de couture et géométrie des blocs.
           </p>
-          <button type="button" onClick={onGoToPatterns} className="gold-outline-btn" data-cursor="PATRONS">
-            <span>VOIR LES PATRONS</span>
+          <button type="button" onClick={onGoToPatterns} className="gold-outline-btn" data-cursor="CAD">
+            <span>OUVRIR PATRONS</span>
             <ArrowRight size={13} />
           </button>
         </div>
       </div>
 
-      {/* Couture Dossier Split-Screen Overlay */}
+      {/* Couture Technical Dossier Modal */}
       {selectedPiece && (
         <div
           role="dialog"
@@ -477,12 +460,12 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
             position: 'fixed',
             inset: 0,
             zIndex: 180,
-            background: 'rgba(3, 3, 5, 0.9)',
-            backdropFilter: 'blur(18px)',
+            background: 'rgba(2, 2, 3, 0.92)',
+            backdropFilter: 'blur(14px)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: 'clamp(12px, 3vw, 36px)',
+            padding: 'clamp(10px, 3vw, 32px)',
           }}
           onClick={() => setSelectedPiece(null)}
         >
@@ -491,26 +474,23 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
             className="corner-marks"
             style={{
               width: '100%',
-              maxWidth: 1080,
+              maxWidth: 1040,
               maxHeight: '90vh',
               overflowY: 'auto',
-              background: '#08080a',
-              border: '1px solid var(--gold-hairline-strong)',
+              background: 'var(--bg-surface)',
+              border: 'var(--card-border-width) solid var(--gold-hairline-strong)',
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
             }}
           >
-            {/* Left Image + X-ray Toggle */}
-            <div style={{ position: 'relative', minHeight: 360, background: '#050506' }}>
+            <div style={{ position: 'relative', minHeight: 340, background: '#020203' }}>
               <img
                 src={selectedPiece.image}
                 alt={selectedPiece.title}
+                className="dark-editorial-img"
                 style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
                   display: 'block',
-                  filter: xrayMode ? 'brightness(0.45) contrast(1.25)' : 'none',
+                  ...(xrayMode ? { filter: 'grayscale(100%) brightness(0.32) contrast(1.4)' } : {}),
                 }}
               />
               {xrayMode && (
@@ -522,11 +502,11 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
                   <path
                     d="M 55 48 L 150 30 L 245 48 L 260 185 L 228 368 L 72 368 L 40 185 Z"
                     fill="none"
-                    stroke="#f5e3a3"
+                    stroke="#e0b93b"
                     strokeWidth="1.3"
                     strokeDasharray="6 4"
                   />
-                  <path d="M 150 30 L 150 368 M 55 135 Q 150 175 245 135" fill="none" stroke="#d4af37" strokeWidth="1" />
+                  <path d="M 150 30 L 150 368 M 55 135 Q 150 175 245 135" fill="none" stroke="#b09549" strokeWidth="1" />
                 </svg>
               )}
               <button
@@ -535,130 +515,116 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
                 className="hud-pill"
                 style={{
                   position: 'absolute',
-                  bottom: 16,
-                  left: 16,
-                  padding: '8px 12px',
+                  bottom: 14,
+                  left: 14,
+                  padding: '7px 11px',
                   fontFamily: 'var(--font-mono)',
-                  fontSize: 10,
+                  fontSize: 9.5,
                   letterSpacing: '0.14em',
-                  color: xrayMode ? '#050505' : 'var(--gold-bright)',
-                  background: xrayMode ? 'var(--gold-primary)' : 'rgba(5,5,7,0.85)',
+                  color: xrayMode ? '#020203' : 'var(--gold-bright)',
+                  background: xrayMode ? 'var(--gold-primary)' : 'rgba(2,2,3,0.88)',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: 8,
+                  gap: 7,
                 }}
               >
                 <Scissors size={12} />
-                <span>{xrayMode ? 'MASQUER CALQUE PATRON' : 'SUPERPOSER CALQUE PATRON'}</span>
+                <span>{xrayMode ? 'MASQUER PATRON' : 'CALQUE PATRON'}</span>
               </button>
             </div>
 
-            {/* Right Couture Technical Sheet */}
-            <div style={{ padding: 'clamp(24px, 4vw, 42px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 22 }}>
+            <div style={{ padding: 'clamp(22px, 3.5vw, 38px)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20 }}>
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.22em', color: 'var(--gold-primary)' }}>
-                    {selectedPiece.code} · {selectedPiece.act}
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--gold-primary)' }}>
+                    {selectedPiece.code} // {selectedPiece.act}
                   </span>
                   <button
                     type="button"
                     onClick={() => setSelectedPiece(null)}
-                    aria-label="Fermer le dossier"
+                    aria-label="Fermer"
                     style={{
                       background: 'transparent',
-                      border: '1px solid var(--gold-hairline)',
-                      color: 'var(--gold-bright)',
-                      width: 32,
-                      height: 32,
+                      border: '1px solid var(--border-dark)',
+                      color: 'var(--text-ivory)',
+                      width: 30,
+                      height: 30,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                     }}
                   >
-                    <X size={15} />
+                    <X size={14} />
                   </button>
                 </div>
 
-                <h2 className="text-gold-foil" style={{ fontFamily: 'var(--font-serif)', fontSize: 42, fontWeight: 400, lineHeight: 1.02 }}>
+                <h2 className="studio-title" style={{ fontSize: isUnderground ? 38 : 26, lineHeight: 1.02, color: 'var(--text-ivory)' }}>
                   {selectedPiece.title}
                 </h2>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)', marginTop: 8 }}>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--text-muted)', marginTop: 8 }}>
                   {selectedPiece.subtitle}
                 </p>
 
-                <p style={{ fontSize: 14, lineHeight: 1.75, color: 'var(--text-ivory)', marginTop: 20, opacity: 0.9 }}>
+                <p style={{ fontSize: 13.5, lineHeight: 1.7, color: 'var(--text-ivory)', marginTop: 18, opacity: 0.85 }}>
                   {selectedPiece.note}
                 </p>
 
-                {/* Materials & Swatches */}
-                <div style={{ marginTop: 24 }}>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, letterSpacing: '0.2em', color: 'var(--gold-primary)', marginBottom: 12 }}>
-                    MATIÈRES &amp; FINITIONS
+                <div style={{ marginTop: 22 }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, letterSpacing: '0.18em', color: 'var(--gold-primary)', marginBottom: 10 }}>
+                    MATIÈRES // SPEC
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {selectedPiece.materials.map((m) => (
                       <div
                         key={m.name}
                         style={{
                           display: 'flex',
                           alignItems: 'center',
-                          gap: 12,
-                          padding: '9px 12px',
-                          border: '1px solid rgba(212,175,55,0.16)',
-                          background: 'rgba(255,255,255,0.015)',
+                          gap: 11,
+                          padding: '8px 11px',
+                          border: '1px solid var(--border-dark)',
+                          background: '#020203',
                         }}
                       >
-                        <span
-                          style={{
-                            width: 18,
-                            height: 18,
-                            background: m.swatch,
-                            border: '1px solid rgba(212,175,55,0.5)',
-                            flexShrink: 0,
-                          }}
-                        />
+                        <span style={{ width: 14, height: 14, background: m.swatch, border: '1px solid var(--gold-hairline-strong)', flexShrink: 0 }} />
                         <div>
-                          <div style={{ fontSize: 12.5, color: 'var(--text-ivory)' }}>{m.name}</div>
-                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}>{m.finish}</div>
+                          <div style={{ fontSize: 12, color: 'var(--text-ivory)' }}>{m.name}</div>
+                          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9.5, color: 'var(--text-muted)' }}>{m.finish}</div>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Pattern Specs Grid */}
                 <div
                   style={{
-                    marginTop: 22,
+                    marginTop: 18,
                     display: 'grid',
                     gridTemplateColumns: '1fr 1fr',
                     gap: 10,
-                    paddingTop: 16,
-                    borderTop: '1px solid var(--gold-hairline)',
+                    paddingTop: 14,
+                    borderTop: '1px solid var(--border-dark)',
                   }}
                 >
                   <SpecCell label="BLOCS PATRON" value={`${selectedPiece.patternSpec.blocks} pièces`} />
-                  <SpecCell label="TEMPS ATELIER" value={selectedPiece.patternSpec.atelierHours} />
-                  <SpecCell label="COUPES & BIAIS" value={selectedPiece.patternSpec.drapeAngle} />
+                  <SpecCell label="ATELIER" value={selectedPiece.patternSpec.atelierHours} />
+                  <SpecCell label="COUPE" value={selectedPiece.patternSpec.drapeAngle} />
                   <SpecCell label="FINITION" value={selectedPiece.patternSpec.seamAllowance} />
                 </div>
               </div>
 
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    const title = `${selectedPiece.code} — ${selectedPiece.title}`;
-                    setSelectedPiece(null);
-                    onOpenBooking(title);
-                  }}
-                  className="gold-solid-btn"
-                  style={{ flex: 1 }}
-                >
-                  <span>RÉSERVER / DEMANDER CETTE PIÈCE</span>
-                  <ArrowUpRight size={14} />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  const title = `${selectedPiece.code} — ${selectedPiece.title}`;
+                  setSelectedPiece(null);
+                  onOpenBooking(title);
+                }}
+                className="gold-solid-btn"
+              >
+                <span>DEMANDER CETTE PIÈCE / PATRON</span>
+                <ArrowUpRight size={14} />
+              </button>
             </div>
           </div>
         </div>
@@ -670,8 +636,8 @@ export function RunwayStage({ onOpenBooking, onGoToPatterns, onTelemetryChange }
 function SpecCell({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.18em', color: 'var(--gold-muted)' }}>{label}</div>
-      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--text-ivory)', marginTop: 3 }}>{value}</div>
+      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 9, letterSpacing: '0.16em', color: 'var(--gold-muted)' }}>{label}</div>
+      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-ivory)', marginTop: 2 }}>{value}</div>
     </div>
   );
 }

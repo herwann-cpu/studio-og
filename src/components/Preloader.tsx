@@ -10,7 +10,7 @@ export function Preloader({ onDone }: PreloaderProps) {
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 1050;
+    const duration = 850;
     let rafId = 0;
 
     const tick = (now: number) => {
@@ -21,7 +21,7 @@ export function Preloader({ onDone }: PreloaderProps) {
         rafId = requestAnimationFrame(tick);
       } else {
         setFading(true);
-        window.setTimeout(onDone, 480);
+        window.setTimeout(onDone, 360);
       }
     };
 
@@ -35,13 +35,13 @@ export function Preloader({ onDone }: PreloaderProps) {
         position: 'fixed',
         inset: 0,
         zIndex: 999,
-        backgroundColor: '#040405',
+        backgroundColor: '#020203',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
         opacity: fading ? 0 : 1,
-        transition: 'opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1)',
+        transition: 'opacity 0.36s ease',
         pointerEvents: fading ? 'none' : 'auto',
       }}
     >
@@ -49,35 +49,32 @@ export function Preloader({ onDone }: PreloaderProps) {
         style={{
           fontFamily: 'var(--font-mono)',
           fontSize: 10,
-          letterSpacing: '0.32em',
-          color: 'var(--gold-muted)',
-          marginBottom: 22,
+          letterSpacing: '0.28em',
+          color: 'var(--text-muted)',
+          marginBottom: 16,
           textTransform: 'uppercase',
         }}
       >
-        ATELIER DE STYLISME FUTURISTE · PARIS
+        SYS // STUDIO’OG · LABO MODE FUTURISTE
       </div>
 
       <div
-        className="text-gold-foil"
+        className="studio-title"
         style={{
-          fontFamily: 'var(--font-serif)',
-          fontSize: 'clamp(44px, 8vw, 88px)',
-          fontWeight: 300,
-          letterSpacing: '0.18em',
-          lineHeight: 1,
+          fontSize: 'clamp(42px, 8vw, 92px)',
+          lineHeight: 0.95,
+          color: 'var(--text-ivory)',
         }}
       >
-        STUDIO’OG
+        STUDIO<span className="text-gold-accent">’OG</span>
       </div>
 
-      {/* Golden thread measuring tape bar */}
       <div
         style={{
-          width: 'min(340px, 72vw)',
-          height: 1,
-          background: 'rgba(212, 175, 55, 0.18)',
-          marginTop: 34,
+          width: 'min(320px, 74vw)',
+          height: 2,
+          background: 'rgba(255, 255, 255, 0.08)',
+          marginTop: 28,
           position: 'relative',
           overflow: 'hidden',
         }}
@@ -89,22 +86,21 @@ export function Preloader({ onDone }: PreloaderProps) {
             left: 0,
             height: '100%',
             width: `${progress}%`,
-            background: 'linear-gradient(90deg, #8a6d29, #f5e3a3, #d4af37)',
-            boxShadow: '0 0 12px rgba(212, 175, 55, 0.8)',
+            background: 'var(--gold-primary)',
           }}
         />
       </div>
 
       <div
         style={{
-          marginTop: 14,
+          marginTop: 12,
           fontFamily: 'var(--font-mono)',
           fontSize: 10,
-          letterSpacing: '0.26em',
+          letterSpacing: '0.22em',
           color: 'var(--gold-primary)',
         }}
       >
-        PATRONAGE · CRÉATIONS · VISUELS · SONS — {String(progress).padStart(3, '0')}%
+        INIT // PATRONS · VISUELS · SONS [{String(progress).padStart(3, '0')}%]
       </div>
     </div>
   );

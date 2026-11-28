@@ -1,18 +1,64 @@
-:root {
-  --bg-obsidian: #050505;
-  --bg-charcoal: #0b0b0d;
-  --bg-elevated: #111114;
-  --gold-bright: #f5e3a3;
-  --gold-primary: #d4af37;
-  --gold-muted: #9a7b2c;
-  --gold-deep: #5e4815;
-  --gold-hairline: rgba(212, 175, 55, 0.22);
-  --gold-hairline-strong: rgba(212, 175, 55, 0.55);
-  --text-ivory: #f4efe6;
-  --text-muted: #9b9384;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-display: 'Syne', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+/* ==========================================================================
+   STUDIO'OG — DUAL DARK DESIGN SYSTEM
+   Theme 1: [data-theme="brutalist"]   -> Dark Brutaliste / Techwear / Lab
+   Theme 2: [data-theme="underground"] -> Dark Underground / Street-Couture / Archive
+   ========================================================================== */
+
+:root,
+[data-theme='brutalist'] {
+  --bg-obsidian: #020203;
+  --bg-surface: #070709;
+  --bg-elevated: #0c0c10;
+  --gold-bright: #d4bc74;
+  --gold-primary: #b09549;
+  --gold-muted: #6c5b2b;
+  --gold-hairline: rgba(176, 149, 73, 0.2);
+  --gold-hairline-strong: rgba(212, 188, 116, 0.48);
+  --border-dark: rgba(255, 255, 255, 0.09);
+  --text-ivory: #ecebe8;
+  --text-muted: #7b7b84;
+
+  --font-title: 'Unbounded', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --title-weight: 600;
+  --title-tracking: -0.03em;
+  --title-transform: uppercase;
+  --card-border-width: 1px;
+  --grain-opacity: 0.04;
+  --img-filter: grayscale(28%) contrast(1.18) brightness(0.84);
+  --img-filter-hover: grayscale(8%) contrast(1.15) brightness(0.95);
+  --grid-color: rgba(176, 149, 73, 0.055);
+  --grid-size: 64px;
+}
+
+[data-theme='underground'] {
+  --bg-obsidian: #040404;
+  --bg-surface: #0a0a09;
+  --bg-elevated: #12110f;
+  --gold-bright: #e0b93b;
+  --gold-primary: #c49c24;
+  --gold-muted: #7a621b;
+  --gold-hairline: rgba(196, 156, 36, 0.28);
+  --gold-hairline-strong: rgba(224, 185, 59, 0.65);
+  --border-dark: rgba(232, 228, 220, 0.14);
+  --text-ivory: #f0ece2;
+  --text-muted: #8f8a80;
+
+  --font-title: 'Anton', 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow Condensed', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --title-weight: 400;
+  --title-tracking: 0.03em;
+  --title-transform: uppercase;
+  --card-border-width: 2px;
+  --grain-opacity: 0.11;
+  --img-filter: grayscale(42%) contrast(1.32) brightness(0.78);
+  --img-filter-hover: grayscale(10%) contrast(1.22) brightness(0.92);
+  --grid-color: rgba(240, 236, 226, 0.035);
+  --grid-size: 40px;
 }
 
 *,
@@ -30,93 +76,109 @@ body,
   width: 100%;
   background-color: var(--bg-obsidian);
   color: var(--text-ivory);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  selection-background-color: var(--gold-primary);
 }
 
 ::selection {
   background: var(--gold-primary);
-  color: var(--bg-obsidian);
+  color: #020203;
 }
 
-/* Subtle film grain overlay */
+/* Film / raw darkroom grain overlay */
 .atelier-grain {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 90;
-  opacity: 0.045;
-  background-image: radial-gradient(rgba(245, 227, 163, 0.5) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
+  opacity: var(--grain-opacity);
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.65) 0.5px, transparent 0.5px),
+    radial-gradient(rgba(196, 156, 36, 0.35) 0.5px, transparent 0.5px);
+  background-size: 3px 3px, 5px 5px;
+  background-position: 0 0, 1px 2px;
 }
 
-/* Architectural background grid */
+/* Brutalist technical grid or underground scanline texture */
 .atelier-grid-bg {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background-image:
-    linear-gradient(to right, rgba(212, 175, 55, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 175, 55, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, black 35%, transparent 100%);
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
 }
 
-/* Ambient gold follow-spot */
+[data-theme='brutalist'] .atelier-grid-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(255, 255, 255, 0.012) 3px,
+    rgba(255, 255, 255, 0.012) 4px
+  );
+}
+
+[data-theme='underground'] .atelier-grid-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, transparent 25%, rgba(0, 0, 0, 0.82) 100%);
+}
+
+/* Subtle dark follow-spot */
 .follow-spot {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 2;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.4s ease;
 }
 
-/* Custom gold scrollbar */
+/* Dark scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #070708;
+  background: #020203;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--gold-deep), var(--gold-primary), var(--gold-deep));
+  background: var(--gold-muted);
 }
 
-/* Gold metallic text gradient */
-.text-gold-foil {
-  background: linear-gradient(
-    115deg,
-    #8f6e20 0%,
-    #d4af37 28%,
-    #fbf0c4 50%,
-    #c69b2b 72%,
-    #8f6e20 100%
-  );
-  background-size: 220% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: goldShimmer 9s linear infinite;
+/* Title styling driven by active dark theme */
+.studio-title {
+  font-family: var(--font-title);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
+  text-transform: var(--title-transform);
 }
 
-@keyframes goldShimmer {
-  0% {
-    background-position: 0% center;
-  }
-  100% {
-    background-position: 220% center;
-  }
+/* Raw dark gold accent (no baroque shimmer) */
+.text-gold-accent {
+  color: var(--gold-bright);
+}
+
+[data-theme='underground'] .underground-stamp {
+  display: inline-block;
+  background: var(--gold-primary);
+  color: #040404;
+  padding: 2px 9px;
+  font-weight: 600;
 }
 
 @keyframes pulseGold {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.35;
   }
   50% {
     opacity: 1;
@@ -132,22 +194,12 @@ body,
   }
 }
 
-@keyframes floatSlow {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
 .animate-draw {
   stroke-dasharray: 1200;
-  animation: drawPath 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: drawPath 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Custom pointer on fine-pointer desktop devices */
+/* Custom crosshair cursor on desktop */
 @media (hover: hover) and (pointer: fine) {
   body.has-custom-cursor,
   body.has-custom-cursor * {
@@ -162,40 +214,45 @@ body,
   pointer-events: none;
   z-index: 9999;
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(212, 175, 55, 0.7);
-  border-radius: 999px;
+  border: 1px solid var(--gold-primary);
   transition:
-    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.25s ease,
-    border-color 0.25s ease;
+    width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(2px);
+}
+
+[data-theme='brutalist'] .custom-cursor-ring {
+  border-radius: 0px;
+}
+
+[data-theme='underground'] .custom-cursor-ring {
+  border-radius: 999px;
+  border-width: 1.5px;
 }
 
 .custom-cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
+  width: 4px;
+  height: 4px;
   background: var(--gold-bright);
   pointer-events: none;
   z-index: 10000;
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.9);
 }
 
-/* HUD Frame Elements */
+/* HUD Frame */
 .hud-frame {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 40;
-  padding: 20px 26px;
+  padding: 16px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -206,10 +263,10 @@ body,
 }
 
 .hud-pill {
-  background: rgba(8, 8, 10, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--gold-hairline);
+  background: rgba(4, 4, 6, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: var(--card-border-width) solid var(--border-dark);
 }
 
 .hud-btn {
@@ -217,74 +274,73 @@ body,
   border: 1px solid transparent;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 8px 13px;
-  transition: all 0.28s ease;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .hud-btn:hover {
-  color: var(--gold-bright);
+  color: var(--text-ivory);
   border-color: var(--gold-hairline);
 }
 
 .hud-btn.active {
-  color: var(--bg-obsidian);
-  background: linear-gradient(135deg, #f3e09f 0%, #d4af37 60%, #b58d26 100%);
+  color: #020203;
+  background: var(--gold-primary);
   border-color: var(--gold-bright);
-  font-weight: 500;
+  font-weight: 600;
 }
 
-/* Couture hairline button */
+/* Action Buttons */
 .gold-outline-btn {
-  background: rgba(212, 175, 55, 0.06);
-  border: 1px solid var(--gold-hairline-strong);
+  background: rgba(176, 149, 73, 0.05);
+  border: var(--card-border-width) solid var(--gold-hairline-strong);
   color: var(--gold-bright);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  padding: 11px 18px;
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 10px 16px;
+  transition: all 0.22s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .gold-outline-btn:hover {
   background: var(--gold-primary);
-  color: var(--bg-obsidian);
-  box-shadow: 0 0 28px rgba(212, 175, 55, 0.35);
+  color: #020203;
 }
 
 .gold-solid-btn {
-  background: linear-gradient(135deg, #f5e3a3 0%, #d4af37 55%, #a88121 100%);
-  border: 1px solid var(--gold-bright);
-  color: var(--bg-obsidian);
+  background: var(--gold-primary);
+  border: var(--card-border-width) solid var(--gold-bright);
+  color: #020203;
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  padding: 12px 22px;
-  transition: all 0.3s ease;
+  padding: 12px 20px;
+  transition: all 0.22s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .gold-solid-btn:hover {
-  box-shadow: 0 0 32px rgba(212, 175, 55, 0.45);
-  transform: translateY(-1px);
+  background: var(--gold-bright);
 }
 
-/* Viewfinder corner brackets */
+/* Technical corner marks */
 .corner-marks {
   position: relative;
 }
@@ -292,13 +348,12 @@ body,
 .corner-marks::after {
   content: '';
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-color: var(--gold-primary);
   border-style: solid;
   pointer-events: none;
-  opacity: 0.65;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  opacity: 0.75;
 }
 .corner-marks::before {
   top: -1px;
@@ -311,7 +366,21 @@ body,
   border-width: 0 1px 1px 0;
 }
 
-/* Horizontal Runway track */
+/* Editorial Image Dark Treatment */
+.dark-editorial-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--img-filter);
+  transition: filter 0.35s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark-editorial-card:hover .dark-editorial-img {
+  filter: var(--img-filter-hover);
+  transform: scale(1.03);
+}
+
+/* Horizontal Runway Track */
 .runway-scroll-container {
   display: flex;
   align-items: center;
@@ -321,23 +390,22 @@ body,
   scrollbar-width: none;
   -ms-overflow-style: none;
   height: 100%;
-  padding: 0 10vw;
-  gap: clamp(32px, 5vw, 76px);
+  padding: 0 8vw;
+  gap: clamp(28px, 4.5vw, 68px);
 }
 .runway-scroll-container::-webkit-scrollbar {
   display: none;
 }
 
-/* Responsive adjustments */
 @media (max-width: 900px) {
   .hud-frame {
-    padding: 12px 14px;
+    padding: 10px 12px;
   }
   .hide-mobile {
     display: none !important;
   }
   .runway-scroll-container {
-    padding: 0 7vw;
-    gap: 24px;
+    padding: 0 6vw;
+    gap: 20px;
   }
 }
