@@ -76,7 +76,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
             </div>
           </div>
 
-          {/* Coulisses: Patronage & Machine */}
+          {/* Coulisses: Patronage, Coupe, Machine & Essayage */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
             <figure>
               <div style={{ position: 'relative', aspectRatio: '3 / 4', overflow: 'hidden', background: 'var(--bg-soft)' }}>
@@ -94,7 +94,23 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
               </figcaption>
             </figure>
 
-            <figure style={{ transform: 'translateY(32px)' }}>
+            <figure style={{ transform: 'translateY(28px)' }}>
+              <div style={{ position: 'relative', aspectRatio: '3 / 4', overflow: 'hidden', background: 'var(--bg-soft)' }}>
+                <img
+                  src="/images/og-atelier-coupe.jpg"
+                  alt="Découpe et mesure du patron sur tissu"
+                  loading="lazy"
+                  className="jacq-img"
+                  style={{ objectPosition: 'center 35%' }}
+                />
+                <div className="jacq-vignette" />
+              </div>
+              <figcaption style={{ fontSize: 10, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginTop: 10 }}>
+                Coupe sur matière
+              </figcaption>
+            </figure>
+
+            <figure>
               <div style={{ position: 'relative', aspectRatio: '3 / 4', overflow: 'hidden', background: 'var(--bg-soft)' }}>
                 <img
                   src="/images/og-atelier-machine.jpg"
@@ -107,6 +123,22 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
               </div>
               <figcaption style={{ fontSize: 10, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginTop: 10 }}>
                 Assemblage prototype
+              </figcaption>
+            </figure>
+
+            <figure style={{ transform: 'translateY(28px)' }}>
+              <div style={{ position: 'relative', aspectRatio: '3 / 4', overflow: 'hidden', background: 'var(--bg-soft)' }}>
+                <img
+                  src="/images/og-atelier-fitting.jpg"
+                  alt="Essayage et ajustement en atelier"
+                  loading="lazy"
+                  className="jacq-img"
+                  style={{ objectPosition: 'center 40%' }}
+                />
+                <div className="jacq-vignette" />
+              </div>
+              <figcaption style={{ fontSize: 10, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginTop: 10 }}>
+                Essayage &amp; finitions
               </figcaption>
             </figure>
           </div>

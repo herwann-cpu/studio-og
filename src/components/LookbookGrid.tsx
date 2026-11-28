@@ -14,7 +14,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
   const [cols, setCols] = useState<2 | 3 | 4>(4);
   const [mobileCols, setMobileCols] = useState<1 | 2>(2);
 
-  const items = season === 'acte-1' ? CREATIONS.slice(0, 6) : CREATIONS.slice(6);
+  const items = season === 'acte-1' ? CREATIONS.slice(0, 10) : CREATIONS.slice(10);
 
   return (
     <section style={{ paddingTop: 'clamp(92px, 12vh, 118px)', paddingBottom: 80, minHeight: '88vh' }}>
@@ -175,7 +175,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
       </div>
 
       {/* Edge-to-Edge Jacquemus Editorial Grid */}
-      <div className={`jacq-grid cols-${season === 'archive' ? 2 : cols} mobile-cols-${mobileCols}`}>
+      <div className={`jacq-grid cols-${cols} mobile-cols-${mobileCols}`}>
         {items.map((piece) => {
           const primarySrc = photoMode === 'studio' ? piece.studioImage : piece.situationImage;
           const hoverSrc = photoMode === 'studio' ? piece.situationImage : piece.studioImage;

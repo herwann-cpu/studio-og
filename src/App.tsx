@@ -14,10 +14,11 @@ const VALID_PAGES: PageRoute[] = ['accueil', 'collections', 'atelier', 'presse',
 
 const HERO_CAMPAIGN_FRAMES: CampaignFrame[] = [
   { src: '/images/og-portrait-dome.jpg', caption: 'Acte I · Coupole', position: 'center 32%', motion: 'zoom-in' },
-  { src: '/images/og-veiled-01-studio.jpg', caption: 'Veiled Monolith · Studio', position: 'center 22%', motion: 'pan-up' },
-  { src: '/images/og-patchwork-01-studio.jpg', caption: 'Patchwork Armor · Studio', position: 'center 25%', motion: 'zoom-out' },
+  { src: '/images/og-ribbed-jacket-studio.jpg', caption: 'Ribbed Zip Jacket · Studio', position: 'center 25%', motion: 'pan-up' },
+  { src: '/images/og-hooded-drape-studio.jpg', caption: 'Hooded Drape · Studio', position: 'center 24%', motion: 'zoom-out' },
+  { src: '/images/og-patchwork-01-studio.jpg', caption: 'Patchwork Armor · Studio', position: 'center 25%', motion: 'zoom-in' },
+  { src: '/images/og-perforated-knit-studio.jpg', caption: 'Perforated Knit · Studio', position: 'center 24%', motion: 'pan-down' },
   { src: '/images/og-lace-01-studio.jpg', caption: 'Spectral Lace · Studio', position: 'center 28%', motion: 'zoom-in' },
-  { src: '/images/og-night-01.jpg', caption: 'Nocturne · En situation', position: 'center 38%', motion: 'pan-down' },
 ];
 
 function getPageFromHash(): PageRoute {

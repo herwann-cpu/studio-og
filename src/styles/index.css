@@ -10,10 +10,10 @@
   --ink: #f3f0e8;
   --ink-soft: rgba(243, 240, 232, 0.62);
   --ink-muted: rgba(243, 240, 232, 0.36);
-  --gold: #c8a858;
-  --gold-soft: rgba(200, 168, 88, 0.45);
+  --gold: #c41e28;
+  --gold-soft: rgba(196, 30, 40, 0.48);
   --hairline: rgba(243, 240, 232, 0.1);
-  --hairline-gold: rgba(200, 168, 88, 0.28);
+  --hairline-gold: rgba(196, 30, 40, 0.38);
 
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Syne', 'Inter', sans-serif;
@@ -44,7 +44,7 @@ body {
 
 ::selection {
   background: var(--gold);
-  color: #050505;
+  color: #f3f0e8;
 }
 
 a {
@@ -65,7 +65,7 @@ button {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(200, 168, 88, 0.35);
+  background: rgba(196, 30, 40, 0.45);
 }
 
 /* Iris van Herpen quiet navigation */
@@ -257,13 +257,13 @@ button {
 .whisper-btn:hover {
   border-color: var(--gold);
   background: var(--gold);
-  color: #050505;
+  color: #f3f0e8;
 }
 
 .whisper-btn-solid {
   background: var(--gold);
   border: 1px solid var(--gold);
-  color: #050505;
+  color: #f3f0e8;
   font-size: 10.5px;
   font-weight: 400;
   letter-spacing: 0.26em;
@@ -277,7 +277,8 @@ button {
 }
 
 .whisper-btn-solid:hover {
-  background: #dec072;
+  background: #dc2632;
+  border-color: #dc2632;
 }
 
 @keyframes drawLine {

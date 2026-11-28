@@ -96,7 +96,7 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
         <div>
           {sent ? (
             <div style={{ padding: '48px 0', borderTop: '1px solid var(--hairline)' }}>
-              <Check size={24} color="#c8a858" strokeWidth={1.4} style={{ marginBottom: 16 }} />
+              <Check size={24} color="#c41e28" strokeWidth={1.4} style={{ marginBottom: 16 }} />
               <h2
                 style={{
                   fontFamily: 'var(--font-display)',
@@ -140,7 +140,7 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
                       style={{
                         background: motif === m ? 'var(--gold)' : 'transparent',
                         border: `1px solid ${motif === m ? 'var(--gold)' : 'var(--hairline)'}`,
-                        color: motif === m ? '#050505' : 'var(--ink-soft)',
+                        color: motif === m ? '#f3f0e8' : 'var(--ink-soft)',
                         fontSize: 10.5,
                         fontWeight: motif === m ? 500 : 300,
                         letterSpacing: '0.14em',

@@ -131,15 +131,15 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                       <path
                         d={p.seamPath}
                         fill="none"
-                        stroke={isActive ? 'rgba(200, 168, 88, 0.55)' : 'rgba(243, 240, 232, 0.14)'}
+                        stroke={isActive ? 'rgba(196, 30, 40, 0.65)' : 'rgba(243, 240, 232, 0.14)'}
                         strokeWidth="0.75"
                         strokeDasharray="4 4"
                       />
                     )}
                     <path
                       d={p.path}
-                      fill={isActive ? 'rgba(200, 168, 88, 0.08)' : 'transparent'}
-                      stroke={isActive ? '#c8a858' : 'rgba(243, 240, 232, 0.42)'}
+                      fill={isActive ? 'rgba(196, 30, 40, 0.1)' : 'transparent'}
+                      stroke={isActive ? '#d92632' : 'rgba(243, 240, 232, 0.42)'}
                       strokeWidth={isActive ? 1.3 : 0.8}
                       className="svg-draw"
                       style={{ transition: 'stroke 0.3s ease, fill 0.3s ease' }}
@@ -149,14 +149,14 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                       y1={p.grainLine.y1}
                       x2={p.grainLine.x2}
                       y2={p.grainLine.y2}
-                      stroke={isActive ? 'rgba(200, 168, 88, 0.7)' : 'rgba(243, 240, 232, 0.16)'}
+                      stroke={isActive ? 'rgba(217, 38, 50, 0.78)' : 'rgba(243, 240, 232, 0.16)'}
                       strokeWidth="0.6"
                     />
                     <text
                       x={p.labelPos.x}
                       y={p.labelPos.y}
                       textAnchor="middle"
-                      fill={isActive ? '#c8a858' : 'rgba(243, 240, 232, 0.5)'}
+                      fill={isActive ? '#d92632' : 'rgba(243, 240, 232, 0.5)'}
                       fontSize="11"
                       letterSpacing="2"
                       fontFamily="Inter, sans-serif"
