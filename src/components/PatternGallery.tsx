@@ -138,29 +138,39 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                     )}
                     <path
                       d={p.path}
-                      fill={isActive ? 'rgba(196, 30, 40, 0.1)' : 'transparent'}
-                      stroke={isActive ? '#d92632' : 'rgba(243, 240, 232, 0.42)'}
-                      strokeWidth={isActive ? 1.3 : 0.8}
+                      fill={isActive ? 'rgba(229, 25, 38, 0.12)' : 'transparent'}
+                      stroke={isActive ? '#e51926' : 'rgba(243, 240, 232, 0.45)'}
+                      strokeWidth={isActive ? 1.6 : 0.9}
                       className="svg-draw"
                       style={{ transition: 'stroke 0.3s ease, fill 0.3s ease' }}
                     />
+                    {p.internalLines?.map((dLine, idx) => (
+                      <path
+                        key={idx}
+                        d={dLine}
+                        fill="none"
+                        stroke={isActive ? 'rgba(229, 25, 38, 0.85)' : 'rgba(243, 240, 232, 0.22)'}
+                        strokeWidth="0.75"
+                        strokeDasharray="2 3"
+                      />
+                    ))}
                     <line
                       x1={p.grainLine.x1}
                       y1={p.grainLine.y1}
                       x2={p.grainLine.x2}
                       y2={p.grainLine.y2}
-                      stroke={isActive ? 'rgba(217, 38, 50, 0.78)' : 'rgba(243, 240, 232, 0.16)'}
-                      strokeWidth="0.6"
+                      stroke={isActive ? 'rgba(229, 25, 38, 0.85)' : 'rgba(243, 240, 232, 0.16)'}
+                      strokeWidth="0.65"
                     />
                     <text
                       x={p.labelPos.x}
                       y={p.labelPos.y}
                       textAnchor="middle"
-                      fill={isActive ? '#d92632' : 'rgba(243, 240, 232, 0.5)'}
+                      fill={isActive ? '#e51926' : 'rgba(243, 240, 232, 0.58)'}
                       fontSize="11"
                       letterSpacing="2"
                       fontFamily="Inter, sans-serif"
-                      fontWeight="300"
+                      fontWeight={isActive ? '600' : '300'}
                     >
                       {p.code}
                     </text>
@@ -170,23 +180,39 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
             </svg>
           </div>
 
-          {/* Quiet Placard Details */}
+          {/* Quiet Placard Details + Reference Garment Thumbnail */}
           <div style={{ maxWidth: 440 }}>
-            <div style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--gold)', textTransform: 'uppercase' }}>
-              {blueprint.code} · Bloc {activePiece.code}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 18 }}>
+              <img
+                src={blueprint.referenceImage}
+                alt={blueprint.title}
+                style={{
+                  width: 58,
+                  height: 76,
+                  objectFit: 'cover',
+                  objectPosition: 'center 25%',
+                  border: '1px solid var(--hairline)',
+                  background: '#050505',
+                }}
+              />
+              <div>
+                <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--gold)', textTransform: 'uppercase' }}>
+                  {blueprint.code} · Bloc {activePiece.code}
+                </div>
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontSize: 24,
+                    fontWeight: 400,
+                    letterSpacing: '0.06em',
+                    textTransform: 'uppercase',
+                    marginTop: 6,
+                  }}
+                >
+                  {activePiece.name}
+                </h3>
+              </div>
             </div>
-            <h3
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: 26,
-                fontWeight: 400,
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                marginTop: 10,
-              }}
-            >
-              {activePiece.name}
-            </h3>
 
             <p style={{ fontSize: 13, fontWeight: 300, lineHeight: 1.8, color: 'var(--ink-soft)', marginTop: 16 }}>
               {activePiece.notes}
