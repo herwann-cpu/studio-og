@@ -67,8 +67,8 @@ export function App() {
             >
               <div
                 style={{
-                  fontSize: 10,
-                  fontWeight: 300,
+                  fontSize: 11,
+                  fontWeight: 700,
                   letterSpacing: '0.38em',
                   color: 'var(--gold)',
                   textTransform: 'uppercase',

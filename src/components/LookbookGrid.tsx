@@ -27,12 +27,12 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
             style={{
               background: 'none',
               border: 'none',
-              fontSize: 10.5,
-              fontWeight: 400,
+              fontSize: 11,
+              fontWeight: 700,
               letterSpacing: '0.26em',
               textTransform: 'uppercase',
               color: season === 'acte-1' ? 'var(--gold)' : 'var(--ink-muted)',
-              borderBottom: season === 'acte-1' ? '1px solid var(--gold)' : '1px solid transparent',
+              borderBottom: season === 'acte-1' ? '1.5px solid var(--gold)' : '1px solid transparent',
               paddingBottom: 6,
             }}
           >
