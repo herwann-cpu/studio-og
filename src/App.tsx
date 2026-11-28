@@ -98,7 +98,7 @@ export function App() {
                   textIndent: '0.26em',
                 }}
               >
-                STUDIO’OG
+                STUDIO<span style={{ color: 'var(--gold)', fontWeight: 700 }}>’OG</span>
               </h1>
 
               <p
