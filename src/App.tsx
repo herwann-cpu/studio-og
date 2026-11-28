@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { CreationPiece } from './data/studioData';
 import { Navbar, type PageRoute } from './components/Navbar';
+import { TeaserGate, isSiteUnlocked } from './components/TeaserGate';
 import { CampaignVideo, type CampaignFrame } from './components/CampaignVideo';
 import { LookbookGrid } from './components/LookbookGrid';
 import { PieceModal } from './components/PieceModal';
@@ -27,6 +28,7 @@ function getPageFromHash(): PageRoute {
 }
 
 export function App() {
+  const [unlocked, setUnlocked] = useState<boolean>(isSiteUnlocked);
   const [page, setPage] = useState<PageRoute>(getPageFromHash);
   const [selectedPiece, setSelectedPiece] = useState<CreationPiece | null>(null);
   const [contactSubject, setContactSubject] = useState<string | undefined>(undefined);
@@ -43,6 +45,10 @@ export function App() {
     window.history.pushState({}, '', `#${target}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  if (!unlocked) {
+    return <TeaserGate onUnlock={() => setUnlocked(true)} />;
+  }
 
   return (
     <div style={{ background: 'var(--bg)', color: 'var(--ink)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
