@@ -1,0 +1,208 @@
+import { useState, type FormEvent } from 'react';
+import { Check, Calendar } from 'lucide-react';
+
+interface ContactViewProps {
+  preselectedSubject?: string;
+}
+
+const MOTIFS = ['Presse', 'Achat professionnel', 'Sur-mesure', 'Collaboration', 'Rendez-vous atelier'];
+
+export function ContactView({ preselectedSubject }: ContactViewProps) {
+  const [motif, setMotif] = useState(preselectedSubject ? 'Sur-mesure' : 'Presse');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState(preselectedSubject ? `Référence : ${preselectedSubject}\n` : '');
+  const [sent, setSent] = useState(false);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    setSent(true);
+  };
+
+  return (
+    <section
+      style={{
+        padding: '124px clamp(20px, 4vw, 56px) 110px',
+        minHeight: '86vh',
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 1120,
+          margin: '0 auto',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: 'clamp(40px, 7vw, 108px)',
+          alignItems: 'start',
+        }}
+      >
+        {/* Left: Direct Email & Atelier Appointment */}
+        <div>
+          <div style={{ fontSize: 10.5, letterSpacing: '0.28em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 14 }}>
+            Contact
+          </div>
+          <h1
+            style={{
+              fontFamily: 'var(--font-display)',
+              fontSize: 'clamp(28px, 4vw, 46px)',
+              fontWeight: 400,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              lineHeight: 1.08,
+              marginBottom: 20,
+            }}
+          >
+            Écrire à l’atelier
+          </h1>
+
+          <p style={{ fontSize: 13.5, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink-soft)', maxWidth: 420 }}>
+            Pour toute demande presse, achat professionnel, création sur-mesure, collaboration ou visite privée à l’atelier.
+          </p>
+
+          <div style={{ marginTop: 40, paddingTop: 28, borderTop: '1px solid var(--hairline)', display: 'flex', flexDirection: 'column', gap: 22 }}>
+            <div>
+              <div style={{ fontSize: 9.5, letterSpacing: '0.24em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginBottom: 6 }}>
+                E-mail direct
+              </div>
+              <a
+                href="mailto:atelier@studio-og.fr"
+                style={{ fontSize: 14, fontWeight: 300, letterSpacing: '0.08em', color: 'var(--ink)', borderBottom: '1px solid var(--hairline-gold)', paddingBottom: 3 }}
+              >
+                atelier@studio-og.fr
+              </a>
+            </div>
+
+            <div>
+              <div style={{ fontSize: 9.5, letterSpacing: '0.24em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginBottom: 6 }}>
+                Rendez-vous atelier
+              </div>
+              <p style={{ fontSize: 12.5, fontWeight: 300, color: 'var(--ink-soft)', lineHeight: 1.7, marginBottom: 12 }}>
+                Essayages, présentation de collection et prêts éditoriaux uniquement sur rendez-vous à Paris.
+              </p>
+              <button
+                type="button"
+                onClick={() => setMotif('Rendez-vous atelier')}
+                className="whisper-btn"
+                style={{ padding: '10px 18px' }}
+              >
+                <Calendar size={13} strokeWidth={1.4} />
+                <span>Demander un créneau</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Simple Quiet Form */}
+        <div>
+          {sent ? (
+            <div style={{ padding: '48px 0', borderTop: '1px solid var(--hairline)' }}>
+              <Check size={24} color="#c8a858" strokeWidth={1.4} style={{ marginBottom: 16 }} />
+              <h2
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 22,
+                  fontWeight: 400,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  marginBottom: 10,
+                }}
+              >
+                Message transmis
+              </h2>
+              <p style={{ fontSize: 13, fontWeight: 300, color: 'var(--ink-soft)', lineHeight: 1.8, marginBottom: 28 }}>
+                Merci. L’atelier Studio’OG reviendra vers vous rapidement concernant votre demande ({motif}).
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSent(false);
+                  setName('');
+                  setEmail('');
+                  setMessage('');
+                }}
+                className="whisper-btn"
+              >
+                Envoyer un autre message
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+              <div>
+                <div style={{ fontSize: 9.5, letterSpacing: '0.24em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginBottom: 12 }}>
+                  Motif
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {MOTIFS.map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setMotif(m)}
+                      style={{
+                        background: motif === m ? 'var(--gold)' : 'transparent',
+                        border: `1px solid ${motif === m ? 'var(--gold)' : 'var(--hairline)'}`,
+                        color: motif === m ? '#050505' : 'var(--ink-soft)',
+                        fontSize: 10.5,
+                        fontWeight: motif === m ? 500 : 300,
+                        letterSpacing: '0.14em',
+                        textTransform: 'uppercase',
+                        padding: '8px 14px',
+                        transition: 'all 0.25s ease',
+                      }}
+                    >
+                      {m}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <input
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Nom / Maison"
+                style={fieldStyle}
+              />
+
+              <input
+                required
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Adresse e-mail"
+                style={fieldStyle}
+              />
+
+              <textarea
+                required
+                rows={5}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Votre message..."
+                style={{ ...fieldStyle, resize: 'vertical' }}
+              />
+
+              <div style={{ paddingTop: 6 }}>
+                <button type="submit" className="whisper-btn-solid">
+                  Envoyer
+                </button>
+              </div>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const fieldStyle: React.CSSProperties = {
+  width: '100%',
+  background: 'transparent',
+  border: 'none',
+  borderBottom: '1px solid rgba(243, 240, 232, 0.2)',
+  color: '#f3f0e8',
+  padding: '13px 2px',
+  fontSize: 13.5,
+  fontWeight: 300,
+  outline: 'none',
+  fontFamily: 'inherit',
+};
