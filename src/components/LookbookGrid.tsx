@@ -31,7 +31,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
               fontWeight: 700,
               letterSpacing: '0.26em',
               textTransform: 'uppercase',
-              color: season === 'acte-1' ? 'var(--gold)' : 'var(--ink-muted)',
+              color: season === 'acte-1' ? 'var(--red-text)' : 'var(--ink-muted)',
               borderBottom: season === 'acte-1' ? '1.5px solid var(--gold)' : '1px solid transparent',
               paddingBottom: 6,
             }}
@@ -48,7 +48,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
               fontWeight: 400,
               letterSpacing: '0.26em',
               textTransform: 'uppercase',
-              color: season === 'archive' ? 'var(--gold)' : 'var(--ink-muted)',
+              color: season === 'archive' ? 'var(--red-text)' : 'var(--ink-muted)',
               borderBottom: season === 'archive' ? '1px solid var(--gold)' : '1px solid transparent',
               paddingBottom: 6,
             }}
@@ -103,7 +103,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
               fontSize: 10.5,
               letterSpacing: '0.22em',
               textTransform: 'uppercase',
-              color: photoMode === 'studio' ? 'var(--gold)' : 'var(--ink-muted)',
+              color: photoMode === 'studio' ? 'var(--red-text)' : 'var(--ink-muted)',
               borderBottom: photoMode === 'studio' ? '1px solid var(--gold)' : '1px solid transparent',
               paddingBottom: 3,
             }}
@@ -119,7 +119,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
               fontSize: 10.5,
               letterSpacing: '0.22em',
               textTransform: 'uppercase',
-              color: photoMode === 'situation' ? 'var(--gold)' : 'var(--ink-muted)',
+              color: photoMode === 'situation' ? 'var(--red-text)' : 'var(--ink-muted)',
               borderBottom: photoMode === 'situation' ? '1px solid var(--gold)' : '1px solid transparent',
               paddingBottom: 3,
             }}
@@ -143,7 +143,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
                 border: 'none',
                 fontSize: 11,
                 fontWeight: cols === n ? 500 : 300,
-                color: cols === n ? 'var(--gold)' : 'var(--ink-muted)',
+                color: cols === n ? 'var(--red-text)' : 'var(--ink-muted)',
                 padding: '2px 4px',
               }}
             >
@@ -164,7 +164,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
                 border: 'none',
                 fontSize: 11,
                 fontWeight: mobileCols === n ? 500 : 300,
-                color: mobileCols === n ? 'var(--gold)' : 'var(--ink-muted)',
+                color: mobileCols === n ? 'var(--red-text)' : 'var(--ink-muted)',
                 padding: '2px 4px',
               }}
             >

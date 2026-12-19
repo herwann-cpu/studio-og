@@ -34,7 +34,7 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
           }}
         >
           <div>
-            <div style={{ fontSize: 10.5, letterSpacing: '0.28em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 12 }}>
+            <div style={{ fontSize: 10.5, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 12 }}>
               Patrons
             </div>
             <h2
@@ -107,7 +107,7 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: showSeam ? 'var(--gold)' : 'var(--ink-muted)',
+                  color: showSeam ? 'var(--red-text)' : 'var(--ink-muted)',
                   fontSize: 10,
                   letterSpacing: '0.2em',
                   textTransform: 'uppercase',
@@ -206,7 +206,7 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                 }}
               />
               <div>
-                <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--gold)', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase' }}>
                   {blueprint.code} · Bloc {activePiece.code}
                 </div>
                 <h3

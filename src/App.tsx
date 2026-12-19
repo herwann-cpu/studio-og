@@ -79,7 +79,7 @@ export function App() {
                   fontSize: 11,
                   fontWeight: 700,
                   letterSpacing: '0.38em',
-                  color: 'var(--gold)',
+                  color: 'var(--red-text)',
                   textTransform: 'uppercase',
                   marginBottom: 16,
                 }}

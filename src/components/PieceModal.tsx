@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
 import { X, ArrowUpRight } from 'lucide-react';
 import type { CreationPiece } from '../data/studioData';
+import { useDialog } from '../useDialog';
 
 interface PieceModalProps {
   piece: CreationPiece | null;
@@ -9,19 +9,13 @@ interface PieceModalProps {
 }
 
 export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
-  useEffect(() => {
-    if (!piece) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [piece, onClose]);
+  const dialogRef = useDialog<HTMLDivElement>(piece !== null, onClose);
 
   if (!piece) return null;
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={piece.title}
@@ -50,7 +44,7 @@ export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <span style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--gold)', textTransform: 'uppercase' }}>
+        <span style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase' }}>
           {piece.code} · {piece.categoryLabel}
         </span>
         <button
@@ -117,7 +111,7 @@ export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
                       fontSize: 9.5,
                       letterSpacing: '0.2em',
                       textTransform: 'uppercase',
-                      color: isStudio ? 'var(--gold)' : 'var(--ink-soft)',
+                      color: isStudio ? 'var(--red-text)' : 'var(--ink-soft)',
                     }}
                   >
                     {item.label}
@@ -148,7 +142,7 @@ export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
           </p>
 
           <div style={{ marginTop: 32, paddingTop: 22, borderTop: '1px solid var(--hairline)' }}>
-            <div style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 14 }}>
+            <div style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
               Matières
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
@@ -162,7 +156,7 @@ export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
           </div>
 
           <div style={{ marginTop: 28, paddingTop: 22, borderTop: '1px solid var(--hairline)' }}>
-            <div style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 14 }}>
+            <div style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
               Construction &amp; Patronage
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, fontSize: 12, fontWeight: 300 }}>

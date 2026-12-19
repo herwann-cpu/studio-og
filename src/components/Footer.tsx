@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import { useDialog } from '../useDialog';
 import type { PageRoute } from './Navbar';
 
 interface FooterProps {
@@ -8,6 +9,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps) {
   const [legalOpen, setLegalOpen] = useState(false);
+  const legalRef = useDialog<HTMLDivElement>(legalOpen, () => setLegalOpen(false));
 
   return (
     <>
@@ -41,15 +43,6 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'center' }}>
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="ivh-nav-link"
-              style={{ fontSize: 10.5 }}
-            >
-              Instagram
-            </a>
             <button
               type="button"
               onClick={() => onNavigate('contact')}
@@ -76,6 +69,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
       {legalOpen && (
         <div
+          ref={legalRef}
           role="dialog"
           aria-modal="true"
           aria-label="Mentions légales"
@@ -111,13 +105,14 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               <X size={18} strokeWidth={1.3} />
             </button>
-            <div style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 14 }}>
+            <div style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
               Mentions légales
             </div>
             <p style={{ fontSize: 12.5, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink-soft)' }}>
               Éditeur : Studio’OG — Atelier indépendant de création mode, Paris.<br />
               Contact : atelier@studio-og.fr<br />
-              Hébergement : Cloudflare, Inc.<br />
+              Hébergement : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.<br />
+              Données : le formulaire de contact ouvre votre messagerie. Le site n’enregistre ni votre nom ni votre message.<br />
               Propriété intellectuelle : l’ensemble des créations, patrons et photographies présentés sur ce site sont la propriété exclusive de Studio’OG.
             </p>
           </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Download, ArrowUpRight, X } from 'lucide-react';
+import { useDialog } from '../useDialog';
 import { CampaignVideo, type CampaignFrame } from './CampaignVideo';
 
 interface PressProjectsViewProps {
@@ -70,6 +71,7 @@ const PRESS_ARTICLES: PressArticle[] = [
 
 export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
   const [activeArticle, setActiveArticle] = useState<PressArticle | null>(null);
+  const articleRef = useDialog<HTMLDivElement>(activeArticle !== null, () => setActiveArticle(null));
 
   return (
     <div style={{ paddingTop: 'clamp(92px, 12vh, 118px)', paddingBottom: 100, minHeight: '86vh' }}>
@@ -89,7 +91,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
           }}
         >
           <div style={{ maxWidth: 560 }}>
-            <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.28em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 14 }}>
+            <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
               Presse &amp; Projets
             </div>
             <h1
@@ -128,7 +130,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
 
         {/* Revue de Presse — 3 Articles Éditoriaux */}
         <div style={{ maxWidth: 1320, margin: '52px auto 0' }}>
-          <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 24 }}>
+          <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 24 }}>
             Sélection Presse
           </div>
 
@@ -164,7 +166,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-                    <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.24em', color: 'var(--gold)' }}>
+                    <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.24em', color: 'var(--red-text)' }}>
                       {art.publication}
                     </span>
                     <span style={{ fontSize: 9.5, letterSpacing: '0.18em', color: 'var(--ink-muted)' }}>
@@ -209,7 +211,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
                     fontWeight: 600,
                     letterSpacing: '0.22em',
                     textTransform: 'uppercase',
-                    color: 'var(--gold)',
+                    color: 'var(--red-text)',
                     paddingTop: 6,
                   }}
                 >
@@ -223,7 +225,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
 
         {/* Jacquemus-inspired Editorial Campaign Video Block */}
         <div style={{ maxWidth: 1320, margin: '76px auto 0' }}>
-          <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 16 }}>
+          <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 16 }}>
             Film de campagne · Acte I
           </div>
           <CampaignVideo frames={PRESS_REEL_FRAMES} intervalMs={2800} height="clamp(320px, 52vh, 560px)" />
@@ -233,6 +235,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
       {/* Editorial Article Reader Modal */}
       {activeArticle && (
         <div
+          ref={articleRef}
           role="dialog"
           aria-modal="true"
           aria-label={activeArticle.title}
@@ -275,7 +278,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
             </button>
 
             <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 16 }}>
-              <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--gold)' }}>
+              <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)' }}>
                 {activeArticle.publication}
               </span>
               <span style={{ fontSize: 10, letterSpacing: '0.2em', color: 'var(--ink-muted)' }}>

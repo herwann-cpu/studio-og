@@ -20,7 +20,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
           }}
         >
           <div style={{ maxWidth: 500 }}>
-            <div style={{ fontSize: 10.5, letterSpacing: '0.28em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 14 }}>
+            <div style={{ fontSize: 10.5, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
               L’Atelier · À propos
             </div>
             <h1
@@ -58,7 +58,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
               }}
             >
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.22em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 6 }}>
+                <div style={{ fontSize: 9.5, letterSpacing: '0.22em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 6 }}>
                   Savoir-faire
                 </div>
                 <div style={{ color: 'var(--ink-soft)', lineHeight: 1.7 }}>
@@ -66,7 +66,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.22em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 6 }}>
+                <div style={{ fontSize: 9.5, letterSpacing: '0.22em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 6 }}>
                   Direction
                 </div>
                 <div style={{ color: 'var(--ink-soft)', lineHeight: 1.7 }}>

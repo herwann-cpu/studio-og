@@ -116,7 +116,7 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
           fontSize: 10.5,
           fontWeight: 700,
           letterSpacing: '0.36em',
-          color: 'var(--gold)',
+          color: 'var(--red-text)',
           textTransform: 'uppercase',
         }}
       >
@@ -124,11 +124,11 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
       </div>
 
       {/* Center Monolith + Countdown */}
-      <div style={{ position: 'relative', zIndex: 2, maxWidth: 640, width: '100%' }}>
+      <div style={{ position: 'relative', zIndex: 2, maxWidth: 900, width: '100%' }}>
         <h1
           style={{
             fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(40px, 8.5vw, 96px)',
+            fontSize: 'clamp(28px, 9.6vw, 96px)',
             fontWeight: 500,
             letterSpacing: '0.26em',
             textTransform: 'uppercase',
@@ -189,7 +189,7 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
                   fontSize: 9.5,
                   fontWeight: 600,
                   letterSpacing: '0.22em',
-                  color: 'var(--gold)',
+                  color: 'var(--red-text)',
                   textTransform: 'uppercase',
                   marginTop: 10,
                 }}
@@ -246,7 +246,6 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
                   letterSpacing: '0.22em',
                   textTransform: 'uppercase',
                   padding: '10px 4px',
-                  outline: 'none',
                   fontFamily: 'inherit',
                 }}
               />
@@ -256,7 +255,7 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: 'var(--gold)',
+                  color: 'var(--red-text)',
                   padding: '0 6px',
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -266,7 +265,7 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
               </button>
             </div>
             {error && (
-              <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.18em', color: 'var(--gold)', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.18em', color: 'var(--red-text)', textTransform: 'uppercase' }}>
                 Code invalide
               </span>
             )}

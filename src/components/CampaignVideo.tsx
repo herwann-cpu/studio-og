@@ -31,7 +31,7 @@ export function CampaignVideo({
   children,
 }: CampaignVideoProps) {
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
     if (videoSrc || !playing || frames.length <= 1) return;

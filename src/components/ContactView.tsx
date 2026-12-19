@@ -1,22 +1,25 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Calendar } from 'lucide-react';
+import { Mail, Calendar } from 'lucide-react';
 
 interface ContactViewProps {
   preselectedSubject?: string;
 }
 
+const CONTACT_EMAIL = 'atelier@studio-og.fr';
 const MOTIFS = ['Presse', 'Achat professionnel', 'Sur-mesure', 'Collaboration', 'Rendez-vous atelier'];
 
 export function ContactView({ preselectedSubject }: ContactViewProps) {
   const [motif, setMotif] = useState(preselectedSubject ? 'Sur-mesure' : 'Presse');
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
   const [message, setMessage] = useState(preselectedSubject ? `Référence : ${preselectedSubject}\n` : '');
-  const [sent, setSent] = useState(false);
+  const [prepared, setPrepared] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setSent(true);
+    const subject = encodeURIComponent(`${motif} — ${name.trim()}`);
+    const body = encodeURIComponent(`${message.trim()}\n\n${name.trim()}`.replace(/\n/g, '\r\n'));
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    setPrepared(true);
   };
 
   return (
@@ -38,7 +41,7 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
       >
         {/* Left: Direct Email & Atelier Appointment */}
         <div>
-          <div style={{ fontSize: 10.5, letterSpacing: '0.28em', color: 'var(--gold)', textTransform: 'uppercase', marginBottom: 14 }}>
+          <div style={{ fontSize: 10.5, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
             Contact
           </div>
           <h1
@@ -65,10 +68,10 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
                 E-mail direct
               </div>
               <a
-                href="mailto:atelier@studio-og.fr"
+                href={`mailto:${CONTACT_EMAIL}`}
                 style={{ fontSize: 14, fontWeight: 300, letterSpacing: '0.08em', color: 'var(--ink)', borderBottom: '1px solid var(--hairline-gold)', paddingBottom: 3 }}
               >
-                atelier@studio-og.fr
+                {CONTACT_EMAIL}
               </a>
             </div>
 
@@ -94,9 +97,9 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
 
         {/* Right: Simple Quiet Form */}
         <div>
-          {sent ? (
-            <div style={{ padding: '48px 0', borderTop: '1px solid var(--hairline)' }}>
-              <Check size={24} color="#c41e28" strokeWidth={1.4} style={{ marginBottom: 16 }} />
+          {prepared ? (
+            <div role="status" style={{ padding: '48px 0', borderTop: '1px solid var(--hairline)' }}>
+              <Mail size={24} color="var(--red-text)" strokeWidth={1.4} style={{ marginBottom: 16 }} />
               <h2
                 style={{
                   fontFamily: 'var(--font-display)',
@@ -107,22 +110,21 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
                   marginBottom: 10,
                 }}
               >
-                Message transmis
+                E-mail prêt à envoyer
               </h2>
               <p style={{ fontSize: 13, fontWeight: 300, color: 'var(--ink-soft)', lineHeight: 1.8, marginBottom: 28 }}>
-                Merci. L’atelier Studio’OG reviendra vers vous rapidement concernant votre demande ({motif}).
+                Votre messagerie s’ouvre avec le message prérempli : il reste à l’envoyer. Si rien ne s’ouvre, écrivez à{' '}
+                <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--ink)', textDecoration: 'underline' }}>
+                  {CONTACT_EMAIL}
+                </a>
+                .
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setSent(false);
-                  setName('');
-                  setEmail('');
-                  setMessage('');
-                }}
+                onClick={() => setPrepared(false)}
                 className="whisper-btn"
               >
-                Envoyer un autre message
+                Modifier le message
               </button>
             </div>
           ) : (
@@ -141,7 +143,7 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
                       style={{
                         background: motif === m ? 'var(--gold)' : 'transparent',
                         border: `1px solid ${motif === m ? 'var(--gold)' : 'var(--hairline)'}`,
-                        color: motif === m ? '#f3f0e8' : 'var(--ink-soft)',
+                        color: motif === m ? '#ffffff' : 'var(--ink-soft)',
                         fontSize: 10.5,
                         fontWeight: motif === m ? 600 : 300,
                         letterSpacing: '0.14em',
@@ -166,17 +168,6 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
                 style={fieldStyle}
               />
 
-              <input
-                required
-                type="email"
-                aria-label="Adresse e-mail"
-                autoComplete="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Adresse e-mail"
-                style={fieldStyle}
-              />
-
               <textarea
                 required
                 rows={5}
@@ -189,7 +180,7 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
 
               <div style={{ paddingTop: 6 }}>
                 <button type="submit" className="whisper-btn-solid">
-                  Envoyer
+                  Préparer l’e-mail
                 </button>
               </div>
             </form>
@@ -204,11 +195,10 @@ const fieldStyle: React.CSSProperties = {
   width: '100%',
   background: 'transparent',
   border: 'none',
-  borderBottom: '1px solid rgba(243, 240, 232, 0.2)',
+  borderBottom: '1px solid rgba(243, 240, 232, 0.45)',
   color: '#f3f0e8',
   padding: '13px 2px',
   fontSize: 13.5,
   fontWeight: 300,
-  outline: 'none',
   fontFamily: 'inherit',
 };

@@ -67,7 +67,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               onClick={() => go(r.id)}
               aria-current={currentPage === r.id ? 'page' : undefined}
               className={`ivh-nav-link ${currentPage === r.id ? 'active' : ''}`}
-              style={currentPage === r.id ? { color: 'var(--gold)', fontWeight: 600 } : undefined}
+              style={currentPage === r.id ? { color: 'var(--red-text)', fontWeight: 600 } : undefined}
             >
               {r.label}
             </button>
@@ -85,6 +85,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
             border: 'none',
             color: 'var(--ink)',
             display: 'none',
+            width: 44,
+            height: 44,
+            marginRight: -12,
             alignItems: 'center',
             justifyContent: 'center',
           }}
@@ -121,7 +124,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 fontWeight: 400,
                 letterSpacing: '0.24em',
                 textTransform: 'uppercase',
-                color: currentPage === r.id ? 'var(--gold)' : 'var(--ink)',
+                color: currentPage === r.id ? 'var(--red-text)' : 'var(--ink)',
               }}
             >
               {r.label}
