@@ -1,5 +1,6 @@
 import { X, ArrowUpRight } from 'lucide-react';
 import type { CreationPiece } from '../data/studioData';
+import { photo } from '../photo';
 import { useDialog } from '../useDialog';
 
 interface PieceModalProps {
@@ -44,7 +45,7 @@ export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <span style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase' }}>
+        <span style={{ fontSize: 11, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase' }}>
           {piece.code} · {piece.categoryLabel}
         </span>
         <button
@@ -58,7 +59,7 @@ export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
             display: 'inline-flex',
             alignItems: 'center',
             gap: 8,
-            fontSize: 10,
+            fontSize: 11,
             letterSpacing: '0.24em',
             textTransform: 'uppercase',
           }}
@@ -90,14 +91,15 @@ export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
               <figure key={`${item.src}-${idx}`}>
                 <div style={{ position: 'relative', aspectRatio: '3 / 4', overflow: 'hidden', background: '#070709' }}>
                   <img
-                    src={item.src}
+                    {...photo(item.src, '(max-width: 760px) 100vw, 55vw')}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
                     alt={`${piece.title} — ${item.label}`}
                     style={{
                       width: '100%',
                       height: '100%',
                       objectFit: 'cover',
                       objectPosition: piece.objectPosition || 'center 25%',
-                      filter: isStudio ? 'none' : 'grayscale(16%) contrast(1.12) brightness(0.92)',
+                      filter: isStudio ? 'none' : 'grayscale(12%)',
                     }}
                   />
                   {!isStudio && <div className="jacq-vignette" />}
@@ -108,7 +110,7 @@ export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
                       left: 12,
                       padding: '4px 10px',
                       background: 'rgba(5, 5, 5, 0.72)',
-                      fontSize: 9.5,
+                      fontSize: 11,
                       letterSpacing: '0.2em',
                       textTransform: 'uppercase',
                       color: isStudio ? 'var(--red-text)' : 'var(--ink-soft)',
@@ -137,17 +139,17 @@ export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
             {piece.title}
           </h2>
 
-          <p style={{ fontSize: 13.5, fontWeight: 300, color: 'var(--ink-soft)', lineHeight: 1.85, marginTop: 16 }}>
+          <p style={{ fontSize: 15, fontWeight: 300, color: 'var(--ink-soft)', lineHeight: 1.85, marginTop: 16 }}>
             {piece.note}
           </p>
 
           <div style={{ marginTop: 32, paddingTop: 22, borderTop: '1px solid var(--hairline)' }}>
-            <div style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
+            <div style={{ fontSize: 11, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
               Matières
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
               {piece.materials.map((m) => (
-                <div key={m.name} style={{ display: 'flex', justifyContent: 'space-between', gap: 14, fontSize: 12, fontWeight: 300 }}>
+                <div key={m.name} style={{ display: 'flex', justifyContent: 'space-between', gap: 14, fontSize: 13, fontWeight: 300 }}>
                   <span style={{ color: 'var(--ink)' }}>{m.name}</span>
                   <span style={{ color: 'var(--ink-muted)', textAlign: 'right' }}>{m.finish}</span>
                 </div>
@@ -156,24 +158,24 @@ export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
           </div>
 
           <div style={{ marginTop: 28, paddingTop: 22, borderTop: '1px solid var(--hairline)' }}>
-            <div style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
+            <div style={{ fontSize: 11, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
               Construction &amp; Patronage
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, fontSize: 12, fontWeight: 300 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, fontSize: 13, fontWeight: 300 }}>
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Blocs</div>
+                <div style={{ fontSize: 11, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Blocs</div>
                 <div style={{ marginTop: 4 }}>{piece.patternSpec.blocks} pièces</div>
               </div>
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Atelier</div>
+                <div style={{ fontSize: 11, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Atelier</div>
                 <div style={{ marginTop: 4 }}>{piece.patternSpec.atelierHours}</div>
               </div>
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Coupe</div>
+                <div style={{ fontSize: 11, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Coupe</div>
                 <div style={{ marginTop: 4 }}>{piece.patternSpec.drapeAngle}</div>
               </div>
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Finition</div>
+                <div style={{ fontSize: 11, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Finition</div>
                 <div style={{ marginTop: 4 }}>{piece.patternSpec.seamAllowance}</div>
               </div>
             </div>
@@ -184,7 +186,6 @@ export function PieceModal({ piece, onClose, onInquire }: PieceModalProps) {
               type="button"
               onClick={() => {
                 const label = `${piece.code} — ${piece.title}`;
-                onClose();
                 onInquire(label);
               }}
               className="whisper-btn"

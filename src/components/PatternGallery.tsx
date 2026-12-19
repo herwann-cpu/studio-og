@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { photo } from '../photo';
 import { PATTERN_BLUEPRINTS, type PatternBlockPiece } from '../data/studioData';
 
 interface PatternGalleryProps {
@@ -34,7 +35,7 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
           }}
         >
           <div>
-            <div style={{ fontSize: 10.5, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 12 }}>
+            <div style={{ fontSize: 11.5, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 12 }}>
               Patrons
             </div>
             <h2
@@ -62,7 +63,7 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                 style={{
                   background: 'none',
                   border: 'none',
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 300,
                   letterSpacing: '0.2em',
                   textTransform: 'uppercase',
@@ -81,7 +82,7 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(310px, 100%), 1fr))',
             gap: 'clamp(28px, 5vw, 72px)',
             alignItems: 'center',
           }}
@@ -94,7 +95,7 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 marginBottom: 12,
-                fontSize: 10,
+                fontSize: 11,
                 letterSpacing: '0.2em',
                 color: 'var(--ink-muted)',
                 textTransform: 'uppercase',
@@ -108,7 +109,7 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                   background: 'none',
                   border: 'none',
                   color: showSeam ? 'var(--red-text)' : 'var(--ink-muted)',
-                  fontSize: 10,
+                  fontSize: 11,
                   letterSpacing: '0.2em',
                   textTransform: 'uppercase',
                 }}
@@ -176,8 +177,8 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                       x={p.labelPos.x}
                       y={p.labelPos.y}
                       textAnchor="middle"
-                      fill={isActive ? '#e51926' : 'rgba(243, 240, 232, 0.58)'}
-                      fontSize="11"
+                      fill={isActive ? 'var(--red-text)' : 'rgba(243, 240, 232, 0.62)'}
+                      fontSize="15"
                       letterSpacing="2"
                       fontFamily="Inter, sans-serif"
                       fontWeight={isActive ? '600' : '300'}
@@ -194,7 +195,7 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
           <div style={{ maxWidth: 440 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 18 }}>
               <img
-                src={blueprint.referenceImage}
+                {...photo(blueprint.referenceImage, '58px')}
                 alt={blueprint.title}
                 style={{
                   width: 58,
@@ -206,7 +207,7 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                 }}
               />
               <div>
-                <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase' }}>
                   {blueprint.code} · Bloc {activePiece.code}
                 </div>
                 <h3
@@ -224,7 +225,7 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
               </div>
             </div>
 
-            <p style={{ fontSize: 13, fontWeight: 300, lineHeight: 1.8, color: 'var(--ink-soft)', marginTop: 16 }}>
+            <p style={{ fontSize: 14, fontWeight: 300, lineHeight: 1.8, color: 'var(--ink-soft)', marginTop: 16 }}>
               {activePiece.notes}
             </p>
 
@@ -236,24 +237,24 @@ export function PatternGallery({ onInquire }: PatternGalleryProps) {
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
                 gap: 16,
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: 300,
               }}
             >
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Coupe</div>
+                <div style={{ fontSize: 11, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Coupe</div>
                 <div style={{ marginTop: 4 }}>{activePiece.cutCount}</div>
               </div>
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Dimensions</div>
+                <div style={{ fontSize: 11, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Dimensions</div>
                 <div style={{ marginTop: 4 }}>{activePiece.dimensions}</div>
               </div>
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Matière</div>
+                <div style={{ fontSize: 11, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Matière</div>
                 <div style={{ marginTop: 4 }}>{activePiece.fabric}</div>
               </div>
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Droit-fil</div>
+                <div style={{ fontSize: 11, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>Droit-fil</div>
                 <div style={{ marginTop: 4 }}>{activePiece.grain}</div>
               </div>
             </div>

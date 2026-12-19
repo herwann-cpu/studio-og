@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { photo } from '../photo';
 import { Lock, ArrowRight } from 'lucide-react';
 
 // 24 décembre 2026 à 00h00 (heure de Paris, CET = UTC+1)
@@ -82,7 +83,7 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
     >
       {/* Subtle darkened architectural dome background */}
       <img
-        src="/images/og-portrait-dome.jpg"
+        {...photo('/images/og-portrait-dome', '100vw')}
         alt=""
         aria-hidden="true"
         style={{
@@ -113,7 +114,7 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
         style={{
           position: 'relative',
           zIndex: 2,
-          fontSize: 10.5,
+          fontSize: 11.5,
           fontWeight: 700,
           letterSpacing: '0.36em',
           color: 'var(--red-text)',
@@ -141,7 +142,7 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
 
         <p
           style={{
-            fontSize: 'clamp(12px, 1.6vw, 13.5px)',
+            fontSize: 'clamp(13px, 1.6vw, 15px)',
             fontWeight: 300,
             letterSpacing: '0.16em',
             textTransform: 'uppercase',
@@ -186,7 +187,7 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
               </div>
               <div
                 style={{
-                  fontSize: 9.5,
+                  fontSize: 11,
                   fontWeight: 600,
                   letterSpacing: '0.22em',
                   color: 'var(--red-text)',
@@ -211,7 +212,7 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
               background: 'none',
               border: 'none',
               color: 'var(--ink-muted)',
-              fontSize: 10,
+              fontSize: 11,
               fontWeight: 500,
               letterSpacing: '0.24em',
               textTransform: 'uppercase',
@@ -242,7 +243,7 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
                   background: 'transparent',
                   border: 'none',
                   color: 'var(--ink)',
-                  fontSize: 12.5,
+                  fontSize: 13.5,
                   letterSpacing: '0.22em',
                   textTransform: 'uppercase',
                   padding: '10px 4px',
@@ -265,7 +266,7 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
               </button>
             </div>
             {error && (
-              <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: '0.18em', color: 'var(--red-text)', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.18em', color: 'var(--red-text)', textTransform: 'uppercase' }}>
                 Code invalide
               </span>
             )}

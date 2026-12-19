@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { Menu, X } from 'lucide-react';
 
-export type PageRoute = 'accueil' | 'collections' | 'atelier' | 'presse' | 'contact';
+import { isPlainClick } from '../isPlainClick';
+import { pathOf, type PageRoute } from '../routes';
 
 interface NavbarProps {
   currentPage: PageRoute;
@@ -26,7 +27,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const go = (page: PageRoute) => {
+  const go = (e: MouseEvent, page: PageRoute) => {
+    if (!isPlainClick(e)) return;
+    e.preventDefault();
     onNavigate(page);
     setMobileOpen(false);
   };
@@ -34,10 +37,11 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
   return (
     <>
       <header className={`ivh-nav ${scrolled || currentPage !== 'accueil' ? 'scrolled' : ''}`}>
-        <button
-          type="button"
-          onClick={() => go('accueil')}
+        <a
+          href="/"
+          onClick={(e) => go(e, 'accueil')}
           style={{
+            padding: '12px 0',
             background: 'none',
             border: 'none',
             fontFamily: 'var(--font-display)',
@@ -49,7 +53,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           }}
         >
           STUDIO<span style={{ color: 'var(--gold)', fontWeight: 700 }}>’OG</span>
-        </button>
+        </a>
 
         <nav
           aria-label="Navigation principale"
@@ -61,16 +65,16 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           }}
         >
           {ROUTES.map((r) => (
-            <button
+            <a
               key={r.id}
-              type="button"
-              onClick={() => go(r.id)}
+              href={pathOf({ page: r.id })}
+              onClick={(e) => go(e, r.id)}
               aria-current={currentPage === r.id ? 'page' : undefined}
               className={`ivh-nav-link ${currentPage === r.id ? 'active' : ''}`}
               style={currentPage === r.id ? { color: 'var(--red-text)', fontWeight: 600 } : undefined}
             >
               {r.label}
-            </button>
+            </a>
           ))}
         </nav>
 
@@ -112,10 +116,10 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
           }}
         >
           {ROUTES.map((r) => (
-            <button
+            <a
               key={r.id}
-              type="button"
-              onClick={() => go(r.id)}
+              href={pathOf({ page: r.id })}
+              onClick={(e) => go(e, r.id)}
               style={{
                 background: 'none',
                 border: 'none',
@@ -128,7 +132,7 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
               }}
             >
               {r.label}
-            </button>
+            </a>
           ))}
         </div>
       )}

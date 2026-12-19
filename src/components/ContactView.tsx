@@ -6,19 +6,26 @@ interface ContactViewProps {
 }
 
 const CONTACT_EMAIL = 'atelier@studio-og.fr';
+/** Au-delà, certains systèmes n'ouvrent pas le lien mailto (environ 2 000 caractères sous Windows). */
+const MAX_MAILTO = 1900;
 const MOTIFS = ['Presse', 'Achat professionnel', 'Sur-mesure', 'Collaboration', 'Rendez-vous atelier'];
 
 export function ContactView({ preselectedSubject }: ContactViewProps) {
   const [motif, setMotif] = useState(preselectedSubject ? 'Sur-mesure' : 'Presse');
   const [name, setName] = useState('');
   const [message, setMessage] = useState(preselectedSubject ? `Référence : ${preselectedSubject}\n` : '');
+  const [tooLong, setTooLong] = useState(false);
   const [prepared, setPrepared] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     const subject = encodeURIComponent(`${motif} — ${name.trim()}`);
     const body = encodeURIComponent(`${message.trim()}\n\n${name.trim()}`.replace(/\n/g, '\r\n'));
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    const base = `mailto:${CONTACT_EMAIL}?subject=${subject}`;
+    const full = `${base}&body=${body}`;
+    const long = full.length > MAX_MAILTO;
+    setTooLong(long);
+    window.location.href = long ? base : full;
     setPrepared(true);
   };
 
@@ -34,20 +41,20 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
           maxWidth: 1120,
           margin: '0 auto',
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
           gap: 'clamp(40px, 7vw, 108px)',
           alignItems: 'start',
         }}
       >
         {/* Left: Direct Email & Atelier Appointment */}
         <div>
-          <div style={{ fontSize: 10.5, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
+          <div style={{ fontSize: 11.5, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
             Contact
           </div>
           <h1
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: 'clamp(28px, 4vw, 46px)',
+              fontSize: 'clamp(24px, 4vw, 46px)',
               fontWeight: 400,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
@@ -58,28 +65,28 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
             Écrire à l’atelier
           </h1>
 
-          <p style={{ fontSize: 13.5, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink-soft)', maxWidth: 420 }}>
+          <p style={{ fontSize: 15, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink-soft)', maxWidth: 420 }}>
             Pour toute demande presse, achat professionnel, création sur-mesure, collaboration ou visite privée à l’atelier.
           </p>
 
           <div style={{ marginTop: 40, paddingTop: 28, borderTop: '1px solid var(--hairline)', display: 'flex', flexDirection: 'column', gap: 22 }}>
             <div>
-              <div style={{ fontSize: 9.5, letterSpacing: '0.24em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginBottom: 6 }}>
+              <div style={{ fontSize: 11, letterSpacing: '0.24em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginBottom: 6 }}>
                 E-mail direct
               </div>
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                style={{ fontSize: 14, fontWeight: 300, letterSpacing: '0.08em', color: 'var(--ink)', borderBottom: '1px solid var(--hairline-gold)', paddingBottom: 3 }}
+                style={{ fontSize: 15, fontWeight: 300, letterSpacing: '0.08em', color: 'var(--ink)', borderBottom: '1px solid var(--hairline-gold)', paddingBottom: 3 }}
               >
                 {CONTACT_EMAIL}
               </a>
             </div>
 
             <div>
-              <div style={{ fontSize: 9.5, letterSpacing: '0.24em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginBottom: 6 }}>
+              <div style={{ fontSize: 11, letterSpacing: '0.24em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginBottom: 6 }}>
                 Rendez-vous atelier
               </div>
-              <p style={{ fontSize: 12.5, fontWeight: 300, color: 'var(--ink-soft)', lineHeight: 1.7, marginBottom: 12 }}>
+              <p style={{ fontSize: 13.5, fontWeight: 300, color: 'var(--ink-soft)', lineHeight: 1.7, marginBottom: 12 }}>
                 Essayages, présentation de collection et prêts éditoriaux uniquement sur rendez-vous à Paris.
               </p>
               <button
@@ -112,13 +119,26 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
               >
                 E-mail prêt à envoyer
               </h2>
-              <p style={{ fontSize: 13, fontWeight: 300, color: 'var(--ink-soft)', lineHeight: 1.8, marginBottom: 28 }}>
-                Votre messagerie s’ouvre avec le message prérempli : il reste à l’envoyer. Si rien ne s’ouvre, écrivez à{' '}
+              <p style={{ fontSize: 14, fontWeight: 300, color: 'var(--ink-soft)', lineHeight: 1.8, marginBottom: 28 }}>
+                {tooLong
+                  ? 'Votre message est trop long pour être prérempli. Copiez le texte ci-dessous dans l’e-mail qui s’ouvre. '
+                  : 'Votre messagerie s’ouvre avec le message prérempli : il reste à l’envoyer. '}
+                Si rien ne s’ouvre, écrivez à{' '}
                 <a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--ink)', textDecoration: 'underline' }}>
                   {CONTACT_EMAIL}
                 </a>
                 .
               </p>
+              {tooLong && (
+                <textarea
+                  readOnly
+                  rows={8}
+                  aria-label="Message à copier"
+                  value={`${message.trim()}\n\n${name.trim()}`}
+                  onFocus={(e) => e.currentTarget.select()}
+                  style={{ ...fieldStyle, marginBottom: 28 }}
+                />
+              )}
               <button
                 type="button"
                 onClick={() => setPrepared(false)}
@@ -130,7 +150,7 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
           ) : (
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.24em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginBottom: 12 }}>
+                <div style={{ fontSize: 11, letterSpacing: '0.24em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginBottom: 12 }}>
                   Motif
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }} role="group" aria-label="Motif de contact">
@@ -144,7 +164,7 @@ export function ContactView({ preselectedSubject }: ContactViewProps) {
                         background: motif === m ? 'var(--gold)' : 'transparent',
                         border: `1px solid ${motif === m ? 'var(--gold)' : 'var(--hairline)'}`,
                         color: motif === m ? '#ffffff' : 'var(--ink-soft)',
-                        fontSize: 10.5,
+                        fontSize: 11.5,
                         fontWeight: motif === m ? 600 : 300,
                         letterSpacing: '0.14em',
                         textTransform: 'uppercase',
@@ -198,7 +218,7 @@ const fieldStyle: React.CSSProperties = {
   borderBottom: '1px solid rgba(243, 240, 232, 0.45)',
   color: '#f3f0e8',
   padding: '13px 2px',
-  fontSize: 13.5,
+  fontSize: 15,
   fontWeight: 300,
   fontFamily: 'inherit',
 };

@@ -1,3 +1,4 @@
+import { photo } from '../photo';
 import { PatternGallery } from './PatternGallery';
 
 interface AtelierViewProps {
@@ -14,19 +15,19 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
             maxWidth: 1320,
             margin: '0 auto',
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
             gap: 'clamp(36px, 6vw, 96px)',
             alignItems: 'center',
           }}
         >
           <div style={{ maxWidth: 500 }}>
-            <div style={{ fontSize: 10.5, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
+            <div style={{ fontSize: 11.5, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
               L’Atelier · À propos
             </div>
             <h1
               style={{
                 fontFamily: 'var(--font-display)',
-                fontSize: 'clamp(28px, 4vw, 46px)',
+                fontSize: 'clamp(24px, 4vw, 46px)',
                 fontWeight: 400,
                 letterSpacing: '0.08em',
                 textTransform: 'uppercase',
@@ -37,10 +38,10 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
               Du tracé au volume
             </h1>
 
-            <p style={{ fontSize: 13.5, fontWeight: 300, lineHeight: 1.9, color: 'var(--ink-soft)', marginBottom: 18 }}>
+            <p style={{ fontSize: 15, fontWeight: 300, lineHeight: 1.9, color: 'var(--ink-soft)', marginBottom: 18 }}>
               Studio’OG est un atelier indépendant consacré à une mode futuriste et brute. Chaque silhouette commence sur le papier patron, dessinée à la règle japonaise avant d’être coupée et assemblée à la main.
             </p>
-            <p style={{ fontSize: 13.5, fontWeight: 300, lineHeight: 1.9, color: 'var(--ink-soft)' }}>
+            <p style={{ fontSize: 15, fontWeight: 300, lineHeight: 1.9, color: 'var(--ink-soft)' }}>
               Le travail privilégie les matières sombres, les assemblages anatomiques à bords francs, les contrastes de textures (cuir, feutre de laine, maille effilochée, dentelle ajourée) et une construction où la ligne du patron reste lisible.
             </p>
 
@@ -53,12 +54,12 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
                 gap: 20,
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: 300,
               }}
             >
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.22em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 6 }}>
+                <div style={{ fontSize: 11, letterSpacing: '0.22em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 6 }}>
                   Savoir-faire
                 </div>
                 <div style={{ color: 'var(--ink-soft)', lineHeight: 1.7 }}>
@@ -66,7 +67,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: 9.5, letterSpacing: '0.22em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 6 }}>
+                <div style={{ fontSize: 11, letterSpacing: '0.22em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 6 }}>
                   Direction
                 </div>
                 <div style={{ color: 'var(--ink-soft)', lineHeight: 1.7 }}>
@@ -81,7 +82,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
             <figure>
               <div style={{ position: 'relative', aspectRatio: '3 / 4', overflow: 'hidden', background: 'var(--bg-soft)' }}>
                 <img
-                  src="/images/og-atelier-patron.jpg"
+                  {...photo('/images/og-atelier-patron', '(max-width: 760px) 50vw, 25vw')}
                   alt="Tracé de patron à l'atelier Studio'OG"
                   loading="lazy"
                   className="jacq-img"
@@ -89,7 +90,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
                 />
                 <div className="jacq-vignette" />
               </div>
-              <figcaption style={{ fontSize: 10, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginTop: 10 }}>
+              <figcaption style={{ fontSize: 11, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginTop: 10 }}>
                 Tracé sur papier patron
               </figcaption>
             </figure>
@@ -97,7 +98,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
             <figure style={{ transform: 'translateY(28px)' }}>
               <div style={{ position: 'relative', aspectRatio: '3 / 4', overflow: 'hidden', background: 'var(--bg-soft)' }}>
                 <img
-                  src="/images/og-atelier-coupe.jpg"
+                  {...photo('/images/og-atelier-coupe', '(max-width: 760px) 50vw, 25vw')}
                   alt="Découpe et mesure du patron sur tissu"
                   loading="lazy"
                   className="jacq-img"
@@ -105,7 +106,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
                 />
                 <div className="jacq-vignette" />
               </div>
-              <figcaption style={{ fontSize: 10, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginTop: 10 }}>
+              <figcaption style={{ fontSize: 11, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginTop: 10 }}>
                 Coupe sur matière
               </figcaption>
             </figure>
@@ -113,7 +114,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
             <figure>
               <div style={{ position: 'relative', aspectRatio: '3 / 4', overflow: 'hidden', background: 'var(--bg-soft)' }}>
                 <img
-                  src="/images/og-atelier-machine.jpg"
+                  {...photo('/images/og-atelier-machine', '(max-width: 760px) 50vw, 25vw')}
                   alt="Montage d'un prototype en atelier"
                   loading="lazy"
                   className="jacq-img"
@@ -121,7 +122,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
                 />
                 <div className="jacq-vignette" />
               </div>
-              <figcaption style={{ fontSize: 10, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginTop: 10 }}>
+              <figcaption style={{ fontSize: 11, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginTop: 10 }}>
                 Assemblage prototype
               </figcaption>
             </figure>
@@ -129,7 +130,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
             <figure style={{ transform: 'translateY(28px)' }}>
               <div style={{ position: 'relative', aspectRatio: '3 / 4', overflow: 'hidden', background: 'var(--bg-soft)' }}>
                 <img
-                  src="/images/og-atelier-fitting.jpg"
+                  {...photo('/images/og-atelier-fitting', '(max-width: 760px) 50vw, 25vw')}
                   alt="Essayage et ajustement en atelier"
                   loading="lazy"
                   className="jacq-img"
@@ -137,7 +138,7 @@ export function AtelierView({ onInquire }: AtelierViewProps) {
                 />
                 <div className="jacq-vignette" />
               </div>
-              <figcaption style={{ fontSize: 10, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginTop: 10 }}>
+              <figcaption style={{ fontSize: 11, letterSpacing: '0.18em', color: 'var(--ink-muted)', textTransform: 'uppercase', marginTop: 10 }}>
                 Essayage &amp; finitions
               </figcaption>
             </figure>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { photo } from '../photo';
 import { Pause, Play } from 'lucide-react';
 
 export interface CampaignFrame {
@@ -32,6 +33,10 @@ export function CampaignVideo({
 }: CampaignVideoProps) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // Images chargées au fil du film : celle à l'écran et la suivante.
+  const [seen, setSeen] = useState(1);
+  useEffect(() => setSeen((s) => Math.max(s, index + 1)), [index]);
 
   useEffect(() => {
     if (videoSrc || !playing || frames.length <= 1) return;
@@ -69,11 +74,12 @@ export function CampaignVideo({
         />
       ) : (
         frames.map((frame, i) => {
+          if (i > seen) return null;
           const isCurrent = i === index;
           return (
             <img
               key={`${frame.src}-${i}`}
-              src={frame.src}
+              {...photo(frame.src, '100vw')}
               alt={frame.caption}
               className={`campaign-frame campaign-${frame.motion} ${isCurrent ? 'is-active' : ''} ${playing ? 'is-playing' : ''}`}
               style={{
@@ -115,7 +121,7 @@ export function CampaignVideo({
           <span
             className="hide-sm"
             style={{
-              fontSize: 9.5,
+              fontSize: 11,
               letterSpacing: '0.24em',
               color: 'rgba(243, 240, 232, 0.52)',
               textTransform: 'uppercase',

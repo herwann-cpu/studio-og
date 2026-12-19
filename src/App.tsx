@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import type { CreationPiece } from './data/studioData';
-import { Navbar, type PageRoute } from './components/Navbar';
+import { CREATIONS } from './data/studioData';
+import { metaOf, parsePath, pathOf, type PageRoute, type Route } from './routes';
+import { Navbar } from './components/Navbar';
 import { TeaserGate, isSiteUnlocked } from './components/TeaserGate';
 import { CampaignVideo, type CampaignFrame } from './components/CampaignVideo';
 import { LookbookGrid } from './components/LookbookGrid';
@@ -11,39 +12,62 @@ import { PressProjectsView } from './components/PressProjectsView';
 import { ContactView } from './components/ContactView';
 import { Footer } from './components/Footer';
 
-const VALID_PAGES: PageRoute[] = ['accueil', 'collections', 'atelier', 'presse', 'contact'];
-
 const HERO_CAMPAIGN_FRAMES: CampaignFrame[] = [
-  { src: '/images/og-portrait-dome.jpg', caption: 'Acte I · Coupole', position: 'center 32%', motion: 'zoom-in' },
-  { src: '/images/og-ribbed-jacket-studio.jpg', caption: 'Ribbed Zip Jacket · Studio', position: 'center 25%', motion: 'pan-up' },
-  { src: '/images/og-hooded-drape-studio.jpg', caption: 'Hooded Drape · Studio', position: 'center 24%', motion: 'zoom-out' },
-  { src: '/images/og-patchwork-01-studio.jpg', caption: 'Patchwork Armor · Studio', position: 'center 25%', motion: 'zoom-in' },
-  { src: '/images/og-perforated-knit-studio.jpg', caption: 'Perforated Knit · Studio', position: 'center 24%', motion: 'pan-down' },
-  { src: '/images/og-lace-01-studio.jpg', caption: 'Spectral Lace · Studio', position: 'center 28%', motion: 'zoom-in' },
+  { src: '/images/og-portrait-dome', caption: 'Acte I · Coupole', position: 'center 32%', motion: 'zoom-in' },
+  { src: '/images/og-ribbed-jacket-studio', caption: 'Ribbed Zip Jacket · Studio', position: 'center 25%', motion: 'pan-up' },
+  { src: '/images/og-hooded-drape-studio', caption: 'Hooded Drape · Studio', position: 'center 24%', motion: 'zoom-out' },
+  { src: '/images/og-patchwork-01-studio', caption: 'Patchwork Armor · Studio', position: 'center 25%', motion: 'zoom-in' },
+  { src: '/images/og-perforated-knit-studio', caption: 'Perforated Knit · Studio', position: 'center 24%', motion: 'pan-down' },
+  { src: '/images/og-lace-01-studio', caption: 'Spectral Lace · Studio', position: 'center 28%', motion: 'zoom-in' },
 ];
 
-function getPageFromHash(): PageRoute {
-  const hash = window.location.hash.replace('#', '') as PageRoute;
-  return VALID_PAGES.includes(hash) ? hash : 'accueil';
+/** Lit l'adresse courante. Les anciens liens « /#collections » sont convertis en « /collections ». */
+function readRoute(): Route {
+  const legacy = parsePath(window.location.hash.replace('#', '/'));
+  if (window.location.pathname === '/' && legacy.page !== 'accueil') {
+    window.history.replaceState(null, '', pathOf(legacy) + window.location.search);
+    return legacy;
+  }
+  return parsePath(window.location.pathname);
 }
 
 export function App() {
   const [unlocked, setUnlocked] = useState<boolean>(isSiteUnlocked);
-  const [page, setPage] = useState<PageRoute>(getPageFromHash);
-  const [selectedPiece, setSelectedPiece] = useState<CreationPiece | null>(null);
+  const [route, setRoute] = useState<Route>(readRoute);
+  const { page } = route;
+  const selectedPiece = CREATIONS.find((c) => c.id === route.pieceId) ?? null;
   const [contactSubject, setContactSubject] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    const onHashChange = () => setPage(getPageFromHash());
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const onPopState = () => setRoute(readRoute());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
+
+  useEffect(() => {
+    document.title = metaOf(route).title;
+  }, [route]);
 
   const navigate = useCallback((target: PageRoute, subject?: string) => {
     setContactSubject(subject);
-    setPage(target);
-    window.history.pushState({}, '', `#${target}`);
+    setRoute({ page: target });
+    window.history.pushState(null, '', pathOf({ page: target }));
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const openPiece = useCallback((pieceId: string) => {
+    const next: Route = { page: 'collections', pieceId };
+    setRoute(next);
+    window.history.pushState({ fromGrid: true }, '', pathOf(next));
+  }, []);
+
+  const closePiece = useCallback(() => {
+    if (window.history.state?.fromGrid) {
+      window.history.back();
+      return;
+    }
+    setRoute({ page: 'collections' });
+    window.history.replaceState(null, '', pathOf({ page: 'collections' }));
   }, []);
 
   if (!unlocked) {
@@ -76,7 +100,7 @@ export function App() {
             >
               <div
                 style={{
-                  fontSize: 11,
+                  fontSize: 12,
                   fontWeight: 700,
                   letterSpacing: '0.38em',
                   color: 'var(--red-text)',
@@ -103,7 +127,7 @@ export function App() {
 
               <p
                 style={{
-                  fontSize: 'clamp(12px, 1.5vw, 13.5px)',
+                  fontSize: 'clamp(13px, 1.5vw, 15px)',
                   fontWeight: 300,
                   letterSpacing: '0.08em',
                   color: 'var(--ink-soft)',
@@ -126,7 +150,7 @@ export function App() {
         )}
 
         {/* 2. COLLECTIONS — Double vue Studio / En situation + Archive */}
-        {page === 'collections' && <LookbookGrid onSelectPiece={setSelectedPiece} />}
+        {page === 'collections' && <LookbookGrid onSelectPiece={openPiece} />}
 
         {/* 3. L'ATELIER / À PROPOS — Démarche, coulisses & patronage */}
         {page === 'atelier' && <AtelierView onInquire={(subject) => navigate('contact', subject)} />}
@@ -144,7 +168,7 @@ export function App() {
 
       <PieceModal
         piece={selectedPiece}
-        onClose={() => setSelectedPiece(null)}
+        onClose={closePiece}
         onInquire={(title) => navigate('contact', title)}
       />
     </div>

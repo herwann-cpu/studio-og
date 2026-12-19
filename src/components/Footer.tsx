@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { useDialog } from '../useDialog';
-import type { PageRoute } from './Navbar';
+import type { PageRoute } from '../routes';
 
 interface FooterProps {
   onNavigate: (page: PageRoute) => void;
@@ -34,7 +34,7 @@ export function Footer({ onNavigate }: FooterProps) {
           <div
             style={{
               fontFamily: 'var(--font-display)',
-              fontSize: 13,
+              fontSize: 14,
               letterSpacing: '0.32em',
               textTransform: 'uppercase',
             }}
@@ -47,7 +47,7 @@ export function Footer({ onNavigate }: FooterProps) {
               type="button"
               onClick={() => onNavigate('contact')}
               className="ivh-nav-link"
-              style={{ fontSize: 10.5 }}
+              style={{ fontSize: 11.5 }}
             >
               Contact
             </button>
@@ -55,13 +55,13 @@ export function Footer({ onNavigate }: FooterProps) {
               type="button"
               onClick={() => setLegalOpen(true)}
               className="ivh-nav-link"
-              style={{ fontSize: 10.5 }}
+              style={{ fontSize: 11.5 }}
             >
               Mentions légales
             </button>
           </div>
 
-          <div style={{ fontSize: 10, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: 11, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
             © 2026 Studio’OG · Paris
           </div>
         </div>
@@ -105,10 +105,10 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               <X size={18} strokeWidth={1.3} />
             </button>
-            <div style={{ fontSize: 10, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
+            <div style={{ fontSize: 11, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
               Mentions légales
             </div>
-            <p style={{ fontSize: 12.5, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink-soft)' }}>
+            <p style={{ fontSize: 13.5, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink-soft)' }}>
               Éditeur : Studio’OG — Atelier indépendant de création mode, Paris.<br />
               Contact : atelier@studio-og.fr<br />
               Hébergement : Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.<br />

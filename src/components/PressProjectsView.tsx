@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Download, ArrowUpRight, X } from 'lucide-react';
+import { photo } from '../photo';
 import { useDialog } from '../useDialog';
 import { CampaignVideo, type CampaignFrame } from './CampaignVideo';
 
@@ -18,10 +19,10 @@ interface PressArticle {
 }
 
 const PRESS_REEL_FRAMES: CampaignFrame[] = [
-  { src: '/images/og-night-01.jpg', caption: 'Nocturne · Captation', position: 'center 38%', motion: 'zoom-in' },
-  { src: '/images/og-ribbed-jacket-studio.jpg', caption: 'Ribbed Zip Jacket · Studio', position: 'center 25%', motion: 'pan-up' },
-  { src: '/images/og-hooded-drape-studio.jpg', caption: 'Hooded Drape · Studio', position: 'center 24%', motion: 'zoom-out' },
-  { src: '/images/og-atelier-coupe.jpg', caption: 'Atelier · Coupe', position: 'center 38%', motion: 'zoom-in' },
+  { src: '/images/og-night-01', caption: 'Nocturne · Captation', position: 'center 38%', motion: 'zoom-in' },
+  { src: '/images/og-ribbed-jacket-studio', caption: 'Ribbed Zip Jacket · Studio', position: 'center 25%', motion: 'pan-up' },
+  { src: '/images/og-hooded-drape-studio', caption: 'Hooded Drape · Studio', position: 'center 24%', motion: 'zoom-out' },
+  { src: '/images/og-atelier-coupe', caption: 'Atelier · Coupe', position: 'center 38%', motion: 'zoom-in' },
 ];
 
 const PRESS_ARTICLES: PressArticle[] = [
@@ -32,7 +33,7 @@ const PRESS_ARTICLES: PressArticle[] = [
     title: 'Studio’OG : l’architecture du patron comme manifeste',
     excerpt:
       'Avec Acte I, le jeune atelier parisien renverse le rapport entre couture et structure : ici, les lignes de coupe ne se cachent plus, elles sculptent la silhouette.',
-    image: '/images/og-patchwork-01-studio.jpg',
+    image: '/images/og-patchwork-01-studio',
     body: [
       'Il suffit d’observer la veste Patchwork Armor ou la Ribbed Zip Jacket pour comprendre ce qui distingue immédiatement Studio’OG de la nouvelle garde parisienne. Là où beaucoup cherchent l’effet de surface, le créateur part systématiquement de la table de coupe, règle japonaise en main.',
       'Les panneaux de cuir craquelé, de feutre brut et de toile technique sont assemblés à bords francs selon des axes anatomiques stricts. Les nervures verticales de la veste courte zippée dessinent une carrure presque minérale, tandis que les surpiqûres apparentes rappellent le geste initial du patronage.',
@@ -46,7 +47,7 @@ const PRESS_ARTICLES: PressArticle[] = [
     title: 'Ombres portées : dans l’atelier nocturne de Studio’OG',
     excerpt:
       'Cagoules drapées, manches cloche allongées et superpositions plissées : rencontre avec un styliste qui pense le vêtement comme une armure silencieuse.',
-    image: '/images/og-hooded-drape-studio.jpg',
+    image: '/images/og-hooded-drape-studio',
     body: [
       'Dans les silhouettes Veiled Monolith et Hooded Drape, le visage s’efface presque entièrement sous des pans de voile et de jersey ajouré. Ce n’est pas un geste de retrait, mais une façon de rendre toute sa souveraineté au volume et à la démarche.',
       'Chez Studio’OG, les proportions s’étirent : manches prolongées de vingt centimètres, sur-jupes à plis creux superposées sur des pantalons droits, traînes asymétriques qui balaient le sol. Chaque prototype est monté à l’atelier, ajusté directement sur le corps jusqu’à trouver le point d’équilibre entre tension et fluidité.',
@@ -60,7 +61,7 @@ const PRESS_ARTICLES: PressArticle[] = [
     title: 'Spectral Lace : quand la dentelle devient matière brute',
     excerpt:
       'En détournant la guipure blanche en capuche cagoule effilochée et en perforant la maille monochrome, Studio’OG sabote les codes du délicat.',
-    image: '/images/og-lace-01-studio.jpg',
+    image: '/images/og-lace-01-studio',
     body: [
       'C’est peut-être la pièce la plus obsédante de la collection Acte I. Taillée dans une dentelle guipure blanche aux ourlets laissés volontairement déchirés, la silhouette Spectral Lace transforme un textile traditionnellement associé au romantisme en carapace spectrale.',
       'Même énergie brute sur le Perforated Knit, où une maille marbrée noir et blanc constellée d’ouvertures organiques joue avec la peau et l’ombre, ou sur le prototype Raw Denim Asymmetry réduit à une unique manche diagonale.',
@@ -91,7 +92,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
           }}
         >
           <div style={{ maxWidth: 560 }}>
-            <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
+            <div style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: '0.28em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 14 }}>
               Presse &amp; Projets
             </div>
             <h1
@@ -107,7 +108,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
             >
               Revue de Presse &amp; Médias
             </h1>
-            <p style={{ fontSize: 13.5, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink-soft)' }}>
+            <p style={{ fontSize: 15, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink-soft)' }}>
               Articles, film de campagne et dossier de presse complet (6 pages illustrées, lookbook Studio &amp; contacts) téléchargeable pour les journalistes, stylistes et acheteurs.
             </p>
           </div>
@@ -130,14 +131,14 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
 
         {/* Revue de Presse — 3 Articles Éditoriaux */}
         <div style={{ maxWidth: 1320, margin: '52px auto 0' }}>
-          <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 24 }}>
+          <div style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 24 }}>
             Sélection Presse
           </div>
 
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(290px, 100%), 1fr))',
               gap: 32,
             }}
           >
@@ -166,17 +167,17 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-                    <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.24em', color: 'var(--red-text)' }}>
+                    <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.24em', color: 'var(--red-text)' }}>
                       {art.publication}
                     </span>
-                    <span style={{ fontSize: 9.5, letterSpacing: '0.18em', color: 'var(--ink-muted)' }}>
+                    <span style={{ fontSize: 11, letterSpacing: '0.18em', color: 'var(--ink-muted)' }}>
                       {art.date}
                     </span>
                   </div>
 
                   <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', background: '#070709', marginBottom: 18 }}>
                     <img
-                      src={art.image}
+                      {...photo(art.image, '(max-width: 700px) 100vw, 33vw')}
                       alt={art.title}
                       loading="lazy"
                       className="jacq-img is-studio"
@@ -197,7 +198,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
                     {art.title}
                   </h2>
 
-                  <p style={{ fontSize: 13, fontWeight: 300, lineHeight: 1.75, color: 'var(--ink-soft)' }}>
+                  <p style={{ fontSize: 14, fontWeight: 300, lineHeight: 1.75, color: 'var(--ink-soft)' }}>
                     {art.excerpt}
                   </p>
                 </div>
@@ -207,7 +208,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 8,
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: 600,
                     letterSpacing: '0.22em',
                     textTransform: 'uppercase',
@@ -225,7 +226,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
 
         {/* Jacquemus-inspired Editorial Campaign Video Block */}
         <div style={{ maxWidth: 1320, margin: '76px auto 0' }}>
-          <div style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 16 }}>
+          <div style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 16 }}>
             Film de campagne · Acte I
           </div>
           <CampaignVideo frames={PRESS_REEL_FRAMES} intervalMs={2800} height="clamp(320px, 52vh, 560px)" />
@@ -278,10 +279,10 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
             </button>
 
             <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 16 }}>
-              <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)' }}>
+              <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)' }}>
                 {activeArticle.publication}
               </span>
-              <span style={{ fontSize: 10, letterSpacing: '0.2em', color: 'var(--ink-muted)' }}>
+              <span style={{ fontSize: 11, letterSpacing: '0.2em', color: 'var(--ink-muted)' }}>
                 {activeArticle.date}
               </span>
             </div>
@@ -300,7 +301,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
 
             <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', background: '#050505', marginBottom: 28 }}>
               <img
-                src={activeArticle.image}
+                {...photo(activeArticle.image, '(max-width: 740px) 100vw, 740px')}
                 alt={activeArticle.title}
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 25%' }}
               />
@@ -311,7 +312,7 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
                 <p
                   key={idx}
                   style={{
-                    fontSize: 14.5,
+                    fontSize: 16,
                     fontWeight: 300,
                     lineHeight: 1.9,
                     color: idx === 0 ? 'var(--ink)' : 'var(--ink-soft)',

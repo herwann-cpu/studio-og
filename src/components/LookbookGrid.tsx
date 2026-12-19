@@ -1,12 +1,17 @@
 import { useState } from 'react';
-import { CREATIONS, type CreationPiece } from '../data/studioData';
+import { CREATIONS } from '../data/studioData';
+import { isPlainClick } from '../isPlainClick';
+import { photo } from '../photo';
+import { pathOf } from '../routes';
 
 interface LookbookGridProps {
-  onSelectPiece: (piece: CreationPiece) => void;
+  onSelectPiece: (pieceId: string) => void;
 }
 
 type SeasonTab = 'acte-1' | 'archive';
 type PhotoMode = 'studio' | 'situation';
+
+const CAN_HOVER = window.matchMedia('(hover: hover)').matches;
 
 export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
   const [season, setSeason] = useState<SeasonTab>('acte-1');
@@ -16,20 +21,22 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
 
   const items = season === 'acte-1' ? CREATIONS.slice(0, 10) : CREATIONS.slice(10);
 
+  const gridSizes = `(max-width: 640px) ${100 / mobileCols}vw, (max-width: 1024px) 50vw, ${Math.round(100 / cols)}vw`;
+
   return (
     <section style={{ paddingTop: 'clamp(92px, 12vh, 118px)', paddingBottom: 80, minHeight: '88vh' }}>
       {/* Collection Title & Note d'Intention */}
       <div style={{ padding: '0 clamp(16px, 4vw, 56px) 38px', maxWidth: 820 }}>
-        <div style={{ display: 'flex', gap: 26, marginBottom: 24, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: 'clamp(16px, 2.4vw, 26px)', marginBottom: 24, flexWrap: 'wrap' }}>
           <button
             type="button"
             onClick={() => setSeason('acte-1')}
             style={{
               background: 'none',
               border: 'none',
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
-              letterSpacing: '0.26em',
+              letterSpacing: 'clamp(0.1em, 0.6vw, 0.26em)',
               textTransform: 'uppercase',
               color: season === 'acte-1' ? 'var(--red-text)' : 'var(--ink-muted)',
               borderBottom: season === 'acte-1' ? '1.5px solid var(--gold)' : '1px solid transparent',
@@ -44,9 +51,9 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
             style={{
               background: 'none',
               border: 'none',
-              fontSize: 10.5,
+              fontSize: 11.5,
               fontWeight: 400,
-              letterSpacing: '0.26em',
+              letterSpacing: 'clamp(0.1em, 0.6vw, 0.26em)',
               textTransform: 'uppercase',
               color: season === 'archive' ? 'var(--red-text)' : 'var(--ink-muted)',
               borderBottom: season === 'archive' ? '1px solid var(--gold)' : '1px solid transparent',
@@ -71,7 +78,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
           {season === 'acte-1' ? 'Acte I — Silhouettes' : 'Archive & Études'}
         </h1>
 
-        <p style={{ fontSize: 13.5, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink-soft)' }}>
+        <p style={{ fontSize: 15, fontWeight: 300, lineHeight: 1.85, color: 'var(--ink-soft)' }}>
           {season === 'acte-1'
             ? 'Chaque look est présenté en double lecture : détourage studio sombre et porté en situation. Survolez une silhouette ou basculez la vue ci-dessous.'
             : 'Recherches de volumes, déclinaisons unisexes et études d’envergure réalisées en amont d’Acte I.'}
@@ -100,7 +107,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
             style={{
               background: 'none',
               border: 'none',
-              fontSize: 10.5,
+              fontSize: 11.5,
               letterSpacing: '0.22em',
               textTransform: 'uppercase',
               color: photoMode === 'studio' ? 'var(--red-text)' : 'var(--ink-muted)',
@@ -116,7 +123,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
             style={{
               background: 'none',
               border: 'none',
-              fontSize: 10.5,
+              fontSize: 11.5,
               letterSpacing: '0.22em',
               textTransform: 'uppercase',
               color: photoMode === 'situation' ? 'var(--red-text)' : 'var(--ink-muted)',
@@ -130,7 +137,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
 
         {/* Desktop Column Density */}
         <div className="hide-sm" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <span style={{ fontSize: 10, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
+          <span style={{ fontSize: 11, letterSpacing: '0.2em', color: 'var(--ink-muted)', textTransform: 'uppercase' }}>
             {items.length} Looks · Grille
           </span>
           {([2, 3, 4] as const).map((n) => (
@@ -141,7 +148,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
               style={{
                 background: 'none',
                 border: 'none',
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: cols === n ? 500 : 300,
                 color: cols === n ? 'var(--red-text)' : 'var(--ink-muted)',
                 padding: '2px 4px',
@@ -162,7 +169,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
               style={{
                 background: 'none',
                 border: 'none',
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: mobileCols === n ? 500 : 300,
                 color: mobileCols === n ? 'var(--red-text)' : 'var(--ink-muted)',
                 padding: '2px 4px',
@@ -182,42 +189,39 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
           const isStudioPrimary = photoMode === 'studio';
 
           return (
-            <article
+            <a
               key={piece.id}
+              href={pathOf({ page: 'collections', pieceId: piece.id })}
               className="jacq-card"
-              role="button"
-              tabIndex={0}
               aria-label={`Ouvrir la fiche du look ${piece.title}`}
-              onClick={() => onSelectPiece(piece)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onSelectPiece(piece);
-                }
+              onClick={(e) => {
+                if (!isPlainClick(e)) return;
+                e.preventDefault();
+                onSelectPiece(piece.id);
               }}
             >
               <div className="jacq-media">
                 <img
-                  src={primarySrc}
+                  {...photo(primarySrc, gridSizes)}
                   alt={`${piece.title} — ${isStudioPrimary ? 'Studio' : 'En situation'}`}
                   loading="lazy"
                   className={`jacq-img jacq-img-primary ${isStudioPrimary ? 'is-studio' : ''}`}
                   style={{ objectPosition: piece.objectPosition || 'center 24%' }}
                 />
-                <img
-                  src={hoverSrc}
-                  alt={`${piece.title} — ${isStudioPrimary ? 'En situation' : 'Studio'}`}
+                {CAN_HOVER && <img
+                  {...photo(hoverSrc, gridSizes)}
+                  alt=""
                   loading="lazy"
                   className={`jacq-img jacq-img-alt ${!isStudioPrimary ? 'is-studio' : ''}`}
                   style={{ objectPosition: piece.objectPosition || 'center 24%' }}
-                />
+                />}
                 {!isStudioPrimary && <div className="jacq-vignette" />}
               </div>
 
               <div className="jacq-meta">
                 <span
                   style={{
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: 300,
                     letterSpacing: '0.15em',
                     textTransform: 'uppercase',
@@ -228,7 +232,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
                 </span>
                 <span
                   style={{
-                    fontSize: 9.5,
+                    fontSize: 11,
                     fontWeight: 300,
                     letterSpacing: '0.18em',
                     textTransform: 'uppercase',
@@ -238,7 +242,7 @@ export function LookbookGrid({ onSelectPiece }: LookbookGridProps) {
                   {piece.code}
                 </span>
               </div>
-            </article>
+            </a>
           );
         })}
       </div>
