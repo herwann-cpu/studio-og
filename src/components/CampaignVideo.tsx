@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { photo } from '../photo';
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 
 export interface CampaignFrame {
   src: string;
@@ -11,28 +11,36 @@ export interface CampaignFrame {
 
 interface CampaignVideoProps {
   frames: CampaignFrame[];
-  videoSrc?: string; // Ready for a real .mp4/.webm drop-in anytime
+  videoSrc?: string;
+  videoFit?: 'cover' | 'contain';
+  poster?: string;
   intervalMs?: number;
   height?: string;
+  aspectRatio?: string;
   showControls?: boolean;
   children?: React.ReactNode;
 }
 
 /**
- * Jacquemus-inspired silent full-bleed looping campaign film.
- * Supports either a native HTML5 <video> file (when videoSrc is provided)
- * or an editorial rhythm sequence of Studio & In-Situation frames with smooth motion cuts.
+ * Jacquemus-inspired full-bleed looping campaign film.
+ * Supports either a native HTML5 <video> file (with Play/Pause + Mute/Unmute controls)
+ * or an editorial sequence of Studio & In-Situation frames with smooth motion cuts.
  */
 export function CampaignVideo({
   frames,
   videoSrc,
+  videoFit = 'cover',
+  poster,
   intervalMs = 3400,
   height = '100svh',
+  aspectRatio,
   showControls = true,
   children,
 }: CampaignVideoProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [muted, setMuted] = useState(true);
 
   // Images chargées au fil du film : celle à l'écran et la suivante.
   const [seen, setSeen] = useState(1);
@@ -46,30 +54,46 @@ export function CampaignVideo({
     return () => window.clearInterval(id);
   }, [videoSrc, playing, frames.length, intervalMs]);
 
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = muted;
+    if (playing) {
+      void v.play().catch(() => {});
+    } else {
+      v.pause();
+    }
+  }, [playing, muted, videoSrc]);
+
   return (
     <div
       style={{
         position: 'relative',
         width: '100%',
-        height,
-        minHeight: height === '100svh' ? 560 : 320,
+        height: aspectRatio ? 'auto' : height,
+        aspectRatio,
+        minHeight: aspectRatio ? undefined : height === '100svh' ? 560 : 320,
         overflow: 'hidden',
         background: '#050505',
       }}
     >
       {videoSrc ? (
         <video
+          ref={videoRef}
           src={videoSrc}
-          autoPlay
-          muted
+          poster={poster}
+          autoPlay={playing}
+          muted={muted}
           loop
           playsInline
+          preload="metadata"
           style={{
             position: 'absolute',
             inset: 0,
             width: '100%',
             height: '100%',
-            objectFit: 'cover',
+            objectFit: videoFit,
+            background: '#050505',
           }}
         />
       ) : (
@@ -105,41 +129,70 @@ export function CampaignVideo({
       {/* Foreground Overlay Content */}
       {children}
 
-      {/* Minimal Jacquemus-style bottom-right Play/Pause + hairline chapter indicator */}
-      {showControls && !videoSrc && (
+      {/* Minimal Jacquemus-style bottom-right Controls (MP4 or Slideshow) */}
+      {showControls && (
         <div
           style={{
             position: 'absolute',
-            bottom: 'clamp(16px, 3vw, 28px)',
-            right: 'clamp(16px, 3vw, 36px)',
+            bottom: 'clamp(14px, 2.5vw, 24px)',
+            right: 'clamp(14px, 2.5vw, 28px)',
             zIndex: 4,
             display: 'flex',
             alignItems: 'center',
-            gap: 14,
+            gap: 10,
           }}
         >
-          <span
-            className="hide-sm"
-            style={{
-              fontSize: 11,
-              letterSpacing: '0.24em',
-              color: 'rgba(243, 240, 232, 0.52)',
-              textTransform: 'uppercase',
-            }}
-          >
-            {frames[index]?.caption} · 0{index + 1}/0{frames.length}
-          </span>
+          {!videoSrc && (
+            <span
+              className="hide-sm"
+              style={{
+                fontSize: 11,
+                letterSpacing: '0.24em',
+                color: 'rgba(243, 240, 232, 0.58)',
+                textTransform: 'uppercase',
+                marginRight: 4,
+              }}
+            >
+              {frames[index]?.caption} · 0{index + 1}/0{frames.length}
+            </span>
+          )}
+
+          {videoSrc && (
+            <button
+              type="button"
+              onClick={() => setMuted((m) => !m)}
+              aria-label={muted ? 'Activer la musique' : 'Couper la musique'}
+              style={{
+                height: 36,
+                padding: '0 14px',
+                borderRadius: 999,
+                border: `1px solid ${muted ? 'rgba(243, 240, 232, 0.32)' : 'var(--gold)'}`,
+                background: 'rgba(5, 5, 5, 0.65)',
+                backdropFilter: 'blur(8px)',
+                color: muted ? 'var(--ink)' : 'var(--red-text)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 7,
+                fontSize: 11,
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+              }}
+            >
+              {muted ? <VolumeX size={13} strokeWidth={1.6} /> : <Volume2 size={13} strokeWidth={1.6} />}
+              <span>{muted ? 'Son' : 'Muet'}</span>
+            </button>
+          )}
 
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? 'Mettre en pause la vidéo' : 'Lire la vidéo'}
             style={{
-              width: 34,
-              height: 34,
+              width: 36,
+              height: 36,
               borderRadius: 999,
-              border: '1px solid rgba(243, 240, 232, 0.28)',
-              background: 'rgba(5, 5, 5, 0.45)',
+              border: '1px solid rgba(243, 240, 232, 0.32)',
+              background: 'rgba(5, 5, 5, 0.65)',
               backdropFilter: 'blur(8px)',
               color: 'var(--ink)',
               display: 'flex',
@@ -147,7 +200,7 @@ export function CampaignVideo({
               justifyContent: 'center',
             }}
           >
-            {playing ? <Pause size={12} strokeWidth={1.6} /> : <Play size={12} strokeWidth={1.6} />}
+            {playing ? <Pause size={13} strokeWidth={1.6} /> : <Play size={13} strokeWidth={1.6} />}
           </button>
         </div>
       )}

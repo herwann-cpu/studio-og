@@ -224,12 +224,18 @@ export function PressProjectsView({ onContactPress }: PressProjectsViewProps) {
           </div>
         </div>
 
-        {/* Jacquemus-inspired Editorial Campaign Video Block */}
+        {/* Campaign Film MP4 with original soundtrack */}
         <div style={{ maxWidth: 1320, margin: '76px auto 0' }}>
           <div style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: '0.26em', color: 'var(--red-text)', textTransform: 'uppercase', marginBottom: 16 }}>
-            Film de campagne · Acte I
+            Film de campagne · Acte I (38 s · Musique originale)
           </div>
-          <CampaignVideo frames={PRESS_REEL_FRAMES} intervalMs={2800} height="clamp(320px, 52vh, 560px)" />
+          <CampaignVideo
+            frames={PRESS_REEL_FRAMES}
+            videoSrc="/video/studio-og-acte-1.mp4"
+            videoFit="contain"
+            poster="/images/og-portrait-dome-1125.webp"
+            aspectRatio="16 / 9"
+          />
         </div>
       </section>
 
