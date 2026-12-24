@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEvent } from 'react';
 import { Menu, X } from 'lucide-react';
+import { Logo } from './Logo';
 
 import { isPlainClick } from '../isPlainClick';
 import { pathOf, type PageRoute } from '../routes';
@@ -40,19 +41,9 @@ export function Navbar({ currentPage, onNavigate }: NavbarProps) {
         <a
           href="/"
           onClick={(e) => go(e, 'accueil')}
-          style={{
-            padding: '12px 0',
-            background: 'none',
-            border: 'none',
-            fontFamily: 'var(--font-display)',
-            fontSize: 15,
-            fontWeight: 500,
-            letterSpacing: '0.32em',
-            color: 'var(--ink)',
-            textTransform: 'uppercase',
-          }}
+          className="brand-link"
         >
-          STUDIO<span style={{ color: 'var(--gold)', fontWeight: 700 }}>’OG</span>
+          <Logo className="logo-nav" />
         </a>
 
         <nav

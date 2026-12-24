@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { CREATIONS } from './data/studioData';
 import { metaOf, parsePath, pathOf, type PageRoute, type Route } from './routes';
+import { Logo } from './components/Logo';
 import { Navbar } from './components/Navbar';
 import { TeaserGate, isSiteUnlocked } from './components/TeaserGate';
 import { CampaignVideo, type CampaignFrame } from './components/CampaignVideo';
@@ -111,18 +112,8 @@ export function App() {
                 Acte I · 2026
               </div>
 
-              <h1
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(36px, 7.5vw, 94px)',
-                  fontWeight: 400,
-                  letterSpacing: '0.26em',
-                  textTransform: 'uppercase',
-                  lineHeight: 1,
-                  textIndent: '0.26em',
-                }}
-              >
-                STUDIO<span style={{ color: 'var(--gold)', fontWeight: 700 }}>’OG</span>
+              <h1>
+                <Logo className="logo-hero" />
               </h1>
 
               <p

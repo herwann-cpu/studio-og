@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { photo } from '../photo';
+import { Logo } from './Logo';
 import { Lock, ArrowRight } from 'lucide-react';
 
 // 24 décembre 2026 à 00h00 (heure de Paris, CET = UTC+1)
@@ -126,18 +127,8 @@ export function TeaserGate({ onUnlock }: TeaserGateProps) {
 
       {/* Center Monolith + Countdown */}
       <div style={{ position: 'relative', zIndex: 2, maxWidth: 900, width: '100%' }}>
-        <h1
-          style={{
-            fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(28px, 9.6vw, 96px)',
-            fontWeight: 500,
-            letterSpacing: '0.26em',
-            textTransform: 'uppercase',
-            lineHeight: 1,
-            textIndent: '0.26em',
-          }}
-        >
-          STUDIO<span style={{ color: 'var(--gold)', fontWeight: 700 }}>’OG</span>
+        <h1>
+          <Logo className="logo-hero" />
         </h1>
 
         <p

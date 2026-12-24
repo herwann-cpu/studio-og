@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import { Logo } from './Logo';
 import { useDialog } from '../useDialog';
 import type { PageRoute } from '../routes';
 
@@ -31,16 +32,7 @@ export function Footer({ onNavigate }: FooterProps) {
             gap: 24,
           }}
         >
-          <div
-            style={{
-              fontFamily: 'var(--font-display)',
-              fontSize: 14,
-              letterSpacing: '0.32em',
-              textTransform: 'uppercase',
-            }}
-          >
-            STUDIO<span style={{ color: 'var(--gold)' }}>’OG</span>
-          </div>
+          <Logo className="logo-footer" />
 
           <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap', alignItems: 'center' }}>
             <button

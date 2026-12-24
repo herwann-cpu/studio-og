@@ -104,6 +104,26 @@ button {
   background: rgba(196, 30, 40, 0.45);
 }
 
+/* Logo : lettres vectorisées, proportions fixées par le fichier SVG */
+.logo {
+  display: block;
+  height: auto;
+}
+.logo-nav {
+  width: clamp(148px, 14vw, 176px);
+}
+.logo-footer {
+  width: 132px;
+}
+.logo-hero {
+  width: clamp(240px, min(34vw, 60svh), 440px);
+  margin: 0 auto;
+}
+.brand-link {
+  display: block;
+  padding: 6px 0;
+}
+
 /* Iris van Herpen quiet navigation */
 .ivh-nav {
   position: fixed;
